@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';import {tmpdir} from 'node:os';import {join} from 'node:path';
+export default defineConfig({testDir:'./tests',outputDir:join(tmpdir(),'pdfanalyzer-browser-tests'),workers:1,timeout:120000,use:{baseURL:process.env.BASE_URL||'http://localhost:8011',channel:process.env.BROWSER_CHANNEL||undefined,viewport:{width:1500,height:1000},trace:'retain-on-failure'}});

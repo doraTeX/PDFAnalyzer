@@ -1,0 +1,17 @@
+name: pdfanalyzer-selfhost
+services:
+  app:
+    image: ${PDFANALYZER_IMAGE:-pdfanalyzer:local}
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PDFANALYZER_PORT:-8080}:8000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=16m,uid=101,gid=101"]
+    mem_limit: 128m
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}

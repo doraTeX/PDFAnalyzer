@@ -1,0 +1,20 @@
+{
+  "name": "pdfanalyzer-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "playwright test",
+    "preview": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@neslinesli93/qpdf-wasm": "0.3.0",
+    "pdfjs-dist": "6.4.299",
+    "pyodide": "0.29.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1"
+  },
+  "license": "MIT"
+}

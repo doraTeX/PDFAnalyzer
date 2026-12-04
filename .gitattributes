@@ -1,0 +1,3 @@
+# 原本PDF・外部文字対応表のバイト列を変更しない
+*.pdf binary
+app/data/cmap/UniJIS2004-UTF16-* -text -whitespace

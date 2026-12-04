@@ -1,0 +1,5 @@
+Docker mark (Ocean Blue), unmodified official SVG.
+Source: https://www.docker.com/static/Docker-Logos-1.zip
+Asset: docker-logos/SVG/docker-mark-ocean-blue.svg
+Brand guidelines: https://www.docker.com/company/newsroom/media-resources/
+Docker logo is a trademark of Docker, Inc.

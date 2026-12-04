@@ -1,0 +1,1778 @@
+[
+  {
+    "unicode": "U+00B0",
+    "character": "°",
+    "horizontal": 707,
+    "vertical": 8269
+  },
+  {
+    "unicode": "U+2010",
+    "character": "‐",
+    "horizontal": 662,
+    "vertical": 7893
+  },
+  {
+    "unicode": "U+2015",
+    "character": "―",
+    "horizontal": 661,
+    "vertical": 7892
+  },
+  {
+    "unicode": "U+2016",
+    "character": "‖",
+    "horizontal": 666,
+    "vertical": 7895
+  },
+  {
+    "unicode": "U+2025",
+    "character": "‥",
+    "horizontal": 669,
+    "vertical": 7898
+  },
+  {
+    "unicode": "U+2026",
+    "character": "…",
+    "horizontal": 668,
+    "vertical": 7897
+  },
+  {
+    "unicode": "U+2032",
+    "character": "′",
+    "horizontal": 708,
+    "vertical": 8273
+  },
+  {
+    "unicode": "U+2033",
+    "character": "″",
+    "horizontal": 709,
+    "vertical": 8283
+  },
+  {
+    "unicode": "U+2190",
+    "character": "←",
+    "horizontal": 737,
+    "vertical": 738
+  },
+  {
+    "unicode": "U+2191",
+    "character": "↑",
+    "horizontal": 738,
+    "vertical": 736
+  },
+  {
+    "unicode": "U+2192",
+    "character": "→",
+    "horizontal": 736,
+    "vertical": 739
+  },
+  {
+    "unicode": "U+2193",
+    "character": "↓",
+    "horizontal": 739,
+    "vertical": 737
+  },
+  {
+    "unicode": "U+21C4",
+    "character": "⇄",
+    "horizontal": 8310,
+    "vertical": 8311
+  },
+  {
+    "unicode": "U+21C5",
+    "character": "⇅",
+    "horizontal": 8311,
+    "vertical": 8310
+  },
+  {
+    "unicode": "U+21C6",
+    "character": "⇆",
+    "horizontal": 8309,
+    "vertical": 8312
+  },
+  {
+    "unicode": "U+21E6",
+    "character": "⇦",
+    "horizontal": 8013,
+    "vertical": 8012
+  },
+  {
+    "unicode": "U+21E7",
+    "character": "⇧",
+    "horizontal": 8012,
+    "vertical": 8014
+  },
+  {
+    "unicode": "U+21E8",
+    "character": "⇨",
+    "horizontal": 8014,
+    "vertical": 8011
+  },
+  {
+    "unicode": "U+21E9",
+    "character": "⇩",
+    "horizontal": 8011,
+    "vertical": 8013
+  },
+  {
+    "unicode": "U+239B",
+    "character": "⎛",
+    "horizontal": 12143,
+    "vertical": 12148
+  },
+  {
+    "unicode": "U+239C",
+    "character": "⎜",
+    "horizontal": 12167,
+    "vertical": 12168
+  },
+  {
+    "unicode": "U+239D",
+    "character": "⎝",
+    "horizontal": 12144,
+    "vertical": 12147
+  },
+  {
+    "unicode": "U+239E",
+    "character": "⎞",
+    "horizontal": 12145,
+    "vertical": 12150
+  },
+  {
+    "unicode": "U+239F",
+    "character": "⎟",
+    "horizontal": 12167,
+    "vertical": 12168
+  },
+  {
+    "unicode": "U+23A0",
+    "character": "⎠",
+    "horizontal": 12146,
+    "vertical": 12149
+  },
+  {
+    "unicode": "U+23A1",
+    "character": "⎡",
+    "horizontal": 12151,
+    "vertical": 12156
+  },
+  {
+    "unicode": "U+23A2",
+    "character": "⎢",
+    "horizontal": 12167,
+    "vertical": 12168
+  },
+  {
+    "unicode": "U+23A3",
+    "character": "⎣",
+    "horizontal": 12152,
+    "vertical": 12155
+  },
+  {
+    "unicode": "U+23A4",
+    "character": "⎤",
+    "horizontal": 12153,
+    "vertical": 12158
+  },
+  {
+    "unicode": "U+23A5",
+    "character": "⎥",
+    "horizontal": 12167,
+    "vertical": 12168
+  },
+  {
+    "unicode": "U+23A6",
+    "character": "⎦",
+    "horizontal": 12154,
+    "vertical": 12157
+  },
+  {
+    "unicode": "U+23A7",
+    "character": "⎧",
+    "horizontal": 8178,
+    "vertical": 8168
+  },
+  {
+    "unicode": "U+23A8",
+    "character": "⎨",
+    "horizontal": 8179,
+    "vertical": 8167
+  },
+  {
+    "unicode": "U+23A9",
+    "character": "⎩",
+    "horizontal": 8180,
+    "vertical": 8166
+  },
+  {
+    "unicode": "U+23AA",
+    "character": "⎪",
+    "horizontal": 12167,
+    "vertical": 12168
+  },
+  {
+    "unicode": "U+23AB",
+    "character": "⎫",
+    "horizontal": 8174,
+    "vertical": 8172
+  },
+  {
+    "unicode": "U+23AC",
+    "character": "⎬",
+    "horizontal": 8175,
+    "vertical": 8171
+  },
+  {
+    "unicode": "U+23AD",
+    "character": "⎭",
+    "horizontal": 8176,
+    "vertical": 8170
+  },
+  {
+    "unicode": "U+250C",
+    "character": "┌",
+    "horizontal": 7491,
+    "vertical": 7495
+  },
+  {
+    "unicode": "U+250D",
+    "character": "┍",
+    "horizontal": 7492,
+    "vertical": 7497
+  },
+  {
+    "unicode": "U+250E",
+    "character": "┎",
+    "horizontal": 7493,
+    "vertical": 7496
+  },
+  {
+    "unicode": "U+250F",
+    "character": "┏",
+    "horizontal": 7494,
+    "vertical": 7498
+  },
+  {
+    "unicode": "U+2510",
+    "character": "┐",
+    "horizontal": 7495,
+    "vertical": 7503
+  },
+  {
+    "unicode": "U+2511",
+    "character": "┑",
+    "horizontal": 7496,
+    "vertical": 7505
+  },
+  {
+    "unicode": "U+2512",
+    "character": "┒",
+    "horizontal": 7497,
+    "vertical": 7504
+  },
+  {
+    "unicode": "U+2513",
+    "character": "┓",
+    "horizontal": 7498,
+    "vertical": 7506
+  },
+  {
+    "unicode": "U+2514",
+    "character": "└",
+    "horizontal": 7499,
+    "vertical": 7491
+  },
+  {
+    "unicode": "U+2515",
+    "character": "┕",
+    "horizontal": 7500,
+    "vertical": 7493
+  },
+  {
+    "unicode": "U+2516",
+    "character": "┖",
+    "horizontal": 7501,
+    "vertical": 7492
+  },
+  {
+    "unicode": "U+2517",
+    "character": "┗",
+    "horizontal": 7502,
+    "vertical": 7494
+  },
+  {
+    "unicode": "U+2518",
+    "character": "┘",
+    "horizontal": 7503,
+    "vertical": 7499
+  },
+  {
+    "unicode": "U+2519",
+    "character": "┙",
+    "horizontal": 7504,
+    "vertical": 7501
+  },
+  {
+    "unicode": "U+251A",
+    "character": "┚",
+    "horizontal": 7505,
+    "vertical": 7500
+  },
+  {
+    "unicode": "U+251B",
+    "character": "┛",
+    "horizontal": 7506,
+    "vertical": 7502
+  },
+  {
+    "unicode": "U+251C",
+    "character": "├",
+    "horizontal": 7507,
+    "vertical": 7523
+  },
+  {
+    "unicode": "U+251D",
+    "character": "┝",
+    "horizontal": 7508,
+    "vertical": 7527
+  },
+  {
+    "unicode": "U+251E",
+    "character": "┞",
+    "horizontal": 7509,
+    "vertical": 7525
+  },
+  {
+    "unicode": "U+251F",
+    "character": "┟",
+    "horizontal": 7510,
+    "vertical": 7524
+  },
+  {
+    "unicode": "U+2520",
+    "character": "┠",
+    "horizontal": 7511,
+    "vertical": 7526
+  },
+  {
+    "unicode": "U+2521",
+    "character": "┡",
+    "horizontal": 7512,
+    "vertical": 7529
+  },
+  {
+    "unicode": "U+2522",
+    "character": "┢",
+    "horizontal": 7513,
+    "vertical": 7528
+  },
+  {
+    "unicode": "U+2525",
+    "character": "┥",
+    "horizontal": 7516,
+    "vertical": 7535
+  },
+  {
+    "unicode": "U+2526",
+    "character": "┦",
+    "horizontal": 7517,
+    "vertical": 7533
+  },
+  {
+    "unicode": "U+2527",
+    "character": "┧",
+    "horizontal": 7518,
+    "vertical": 7532
+  },
+  {
+    "unicode": "U+2528",
+    "character": "┨",
+    "horizontal": 7519,
+    "vertical": 7534
+  },
+  {
+    "unicode": "U+2529",
+    "character": "┩",
+    "horizontal": 7520,
+    "vertical": 7537
+  },
+  {
+    "unicode": "U+252A",
+    "character": "┪",
+    "horizontal": 7521,
+    "vertical": 7536
+  },
+  {
+    "unicode": "U+252B",
+    "character": "┫",
+    "horizontal": 7522,
+    "vertical": 7538
+  },
+  {
+    "unicode": "U+252C",
+    "character": "┬",
+    "horizontal": 7523,
+    "vertical": 7515
+  },
+  {
+    "unicode": "U+2530",
+    "character": "┰",
+    "horizontal": 7527,
+    "vertical": 7516
+  },
+  {
+    "unicode": "U+2534",
+    "character": "┴",
+    "horizontal": 7531,
+    "vertical": 7507
+  },
+  {
+    "unicode": "U+2538",
+    "character": "┸",
+    "horizontal": 7535,
+    "vertical": 7508
+  },
+  {
+    "unicode": "U+2540",
+    "character": "╀",
+    "horizontal": 7543,
+    "vertical": 7541
+  },
+  {
+    "unicode": "U+2541",
+    "character": "╁",
+    "horizontal": 7544,
+    "vertical": 7540
+  },
+  {
+    "unicode": "U+2542",
+    "character": "╂",
+    "horizontal": 7545,
+    "vertical": 7542
+  },
+  {
+    "unicode": "U+2543",
+    "character": "╃",
+    "horizontal": 7546,
+    "vertical": 7547
+  },
+  {
+    "unicode": "U+2544",
+    "character": "╄",
+    "horizontal": 7547,
+    "vertical": 7549
+  },
+  {
+    "unicode": "U+2545",
+    "character": "╅",
+    "horizontal": 7548,
+    "vertical": 7546
+  },
+  {
+    "unicode": "U+2546",
+    "character": "╆",
+    "horizontal": 7549,
+    "vertical": 7548
+  },
+  {
+    "unicode": "U+2547",
+    "character": "╇",
+    "horizontal": 7550,
+    "vertical": 7553
+  },
+  {
+    "unicode": "U+2548",
+    "character": "╈",
+    "horizontal": 7551,
+    "vertical": 7552
+  },
+  {
+    "unicode": "U+261C",
+    "character": "☜",
+    "horizontal": 8220,
+    "vertical": 8221
+  },
+  {
+    "unicode": "U+261D",
+    "character": "☝",
+    "horizontal": 8221,
+    "vertical": 8219
+  },
+  {
+    "unicode": "U+261E",
+    "character": "☞",
+    "horizontal": 8219,
+    "vertical": 8222
+  },
+  {
+    "unicode": "U+261F",
+    "character": "☟",
+    "horizontal": 8222,
+    "vertical": 8220
+  },
+  {
+    "unicode": "U+2702",
+    "character": "✂",
+    "horizontal": 12176,
+    "vertical": 12178
+  },
+  {
+    "unicode": "U+27A1",
+    "character": "➡",
+    "horizontal": 8206,
+    "vertical": 8209
+  },
+  {
+    "unicode": "U+301C",
+    "character": "〜",
+    "horizontal": 665,
+    "vertical": 7894
+  },
+  {
+    "unicode": "U+301D",
+    "character": "〝",
+    "horizontal": 7608,
+    "vertical": 7956
+  },
+  {
+    "unicode": "U+301F",
+    "character": "〟",
+    "horizontal": 7609,
+    "vertical": 7957
+  },
+  {
+    "unicode": "U+3041",
+    "character": "ぁ",
+    "horizontal": 842,
+    "vertical": 7918
+  },
+  {
+    "unicode": "U+3043",
+    "character": "ぃ",
+    "horizontal": 844,
+    "vertical": 7919
+  },
+  {
+    "unicode": "U+3045",
+    "character": "ぅ",
+    "horizontal": 846,
+    "vertical": 7920
+  },
+  {
+    "unicode": "U+3047",
+    "character": "ぇ",
+    "horizontal": 848,
+    "vertical": 7921
+  },
+  {
+    "unicode": "U+3049",
+    "character": "ぉ",
+    "horizontal": 850,
+    "vertical": 7922
+  },
+  {
+    "unicode": "U+3063",
+    "character": "っ",
+    "horizontal": 876,
+    "vertical": 7923
+  },
+  {
+    "unicode": "U+3083",
+    "character": "ゃ",
+    "horizontal": 908,
+    "vertical": 7924
+  },
+  {
+    "unicode": "U+3085",
+    "character": "ゅ",
+    "horizontal": 910,
+    "vertical": 7925
+  },
+  {
+    "unicode": "U+3087",
+    "character": "ょ",
+    "horizontal": 912,
+    "vertical": 7926
+  },
+  {
+    "unicode": "U+308E",
+    "character": "ゎ",
+    "horizontal": 919,
+    "vertical": 7927
+  },
+  {
+    "unicode": "U+309B",
+    "character": "゛",
+    "horizontal": 643,
+    "vertical": 8272
+  },
+  {
+    "unicode": "U+309C",
+    "character": "゜",
+    "horizontal": 644,
+    "vertical": 8271
+  },
+  {
+    "unicode": "U+30A0",
+    "character": "゠",
+    "horizontal": 16205,
+    "vertical": 16331
+  },
+  {
+    "unicode": "U+30A1",
+    "character": "ァ",
+    "horizontal": 925,
+    "vertical": 7928
+  },
+  {
+    "unicode": "U+30A3",
+    "character": "ィ",
+    "horizontal": 927,
+    "vertical": 7929
+  },
+  {
+    "unicode": "U+30A5",
+    "character": "ゥ",
+    "horizontal": 929,
+    "vertical": 7930
+  },
+  {
+    "unicode": "U+30A7",
+    "character": "ェ",
+    "horizontal": 931,
+    "vertical": 7931
+  },
+  {
+    "unicode": "U+30A9",
+    "character": "ォ",
+    "horizontal": 933,
+    "vertical": 7932
+  },
+  {
+    "unicode": "U+30C3",
+    "character": "ッ",
+    "horizontal": 959,
+    "vertical": 7933
+  },
+  {
+    "unicode": "U+30E3",
+    "character": "ャ",
+    "horizontal": 991,
+    "vertical": 7934
+  },
+  {
+    "unicode": "U+30E5",
+    "character": "ュ",
+    "horizontal": 993,
+    "vertical": 7935
+  },
+  {
+    "unicode": "U+30E7",
+    "character": "ョ",
+    "horizontal": 995,
+    "vertical": 7936
+  },
+  {
+    "unicode": "U+30EE",
+    "character": "ヮ",
+    "horizontal": 1002,
+    "vertical": 7937
+  },
+  {
+    "unicode": "U+30FC",
+    "character": "ー",
+    "horizontal": 660,
+    "vertical": 7891
+  },
+  {
+    "unicode": "U+32FF",
+    "character": "㋿",
+    "horizontal": 23058,
+    "vertical": 23059
+  },
+  {
+    "unicode": "U+3300",
+    "character": "㌀",
+    "horizontal": 8048,
+    "vertical": 8350
+  },
+  {
+    "unicode": "U+3303",
+    "character": "㌃",
+    "horizontal": 8042,
+    "vertical": 8338
+  },
+  {
+    "unicode": "U+3304",
+    "character": "㌄",
+    "horizontal": 11876,
+    "vertical": 11960
+  },
+  {
+    "unicode": "U+3305",
+    "character": "㌅",
+    "horizontal": 8183,
+    "vertical": 8333
+  },
+  {
+    "unicode": "U+3306",
+    "character": "㌆",
+    "horizontal": 11877,
+    "vertical": 11961
+  },
+  {
+    "unicode": "U+3307",
+    "character": "㌇",
+    "horizontal": 11881,
+    "vertical": 11965
+  },
+  {
+    "unicode": "U+3308",
+    "character": "㌈",
+    "horizontal": 11879,
+    "vertical": 11963
+  },
+  {
+    "unicode": "U+3309",
+    "character": "㌉",
+    "horizontal": 11884,
+    "vertical": 11968
+  },
+  {
+    "unicode": "U+330A",
+    "character": "㌊",
+    "horizontal": 11882,
+    "vertical": 11966
+  },
+  {
+    "unicode": "U+330B",
+    "character": "㌋",
+    "horizontal": 11886,
+    "vertical": 11970
+  },
+  {
+    "unicode": "U+330C",
+    "character": "㌌",
+    "horizontal": 11888,
+    "vertical": 11972
+  },
+  {
+    "unicode": "U+330D",
+    "character": "㌍",
+    "horizontal": 7595,
+    "vertical": 7950
+  },
+  {
+    "unicode": "U+3314",
+    "character": "㌔",
+    "horizontal": 7586,
+    "vertical": 7941
+  },
+  {
+    "unicode": "U+3315",
+    "character": "㌕",
+    "horizontal": 8041,
+    "vertical": 8340
+  },
+  {
+    "unicode": "U+3316",
+    "character": "㌖",
+    "horizontal": 8039,
+    "vertical": 8330
+  },
+  {
+    "unicode": "U+3317",
+    "character": "㌗",
+    "horizontal": 11896,
+    "vertical": 11980
+  },
+  {
+    "unicode": "U+3318",
+    "character": "㌘",
+    "horizontal": 8040,
+    "vertical": 8339
+  },
+  {
+    "unicode": "U+3319",
+    "character": "㌙",
+    "horizontal": 11898,
+    "vertical": 11982
+  },
+  {
+    "unicode": "U+331E",
+    "character": "㌞",
+    "horizontal": 8051,
+    "vertical": 8353
+  },
+  {
+    "unicode": "U+3322",
+    "character": "㌢",
+    "horizontal": 8038,
+    "vertical": 8329
+  },
+  {
+    "unicode": "U+3323",
+    "character": "㌣",
+    "horizontal": 8043,
+    "vertical": 8348
+  },
+  {
+    "unicode": "U+3324",
+    "character": "㌤",
+    "horizontal": 11907,
+    "vertical": 11991
+  },
+  {
+    "unicode": "U+3325",
+    "character": "㌥",
+    "horizontal": 11909,
+    "vertical": 11993
+  },
+  {
+    "unicode": "U+3326",
+    "character": "㌦",
+    "horizontal": 7596,
+    "vertical": 7951
+  },
+  {
+    "unicode": "U+3327",
+    "character": "㌧",
+    "horizontal": 7590,
+    "vertical": 7945
+  },
+  {
+    "unicode": "U+332A",
+    "character": "㌪",
+    "horizontal": 8052,
+    "vertical": 8356
+  },
+  {
+    "unicode": "U+332B",
+    "character": "㌫",
+    "horizontal": 7598,
+    "vertical": 7953
+  },
+  {
+    "unicode": "U+332D",
+    "character": "㌭",
+    "horizontal": 11915,
+    "vertical": 11999
+  },
+  {
+    "unicode": "U+3331",
+    "character": "㌱",
+    "horizontal": 8049,
+    "vertical": 8358
+  },
+  {
+    "unicode": "U+3332",
+    "character": "㌲",
+    "horizontal": 11921,
+    "vertical": 12005
+  },
+  {
+    "unicode": "U+3333",
+    "character": "㌳",
+    "horizontal": 8327,
+    "vertical": 8334
+  },
+  {
+    "unicode": "U+3336",
+    "character": "㌶",
+    "horizontal": 7592,
+    "vertical": 7947
+  },
+  {
+    "unicode": "U+3337",
+    "character": "㌷",
+    "horizontal": 11930,
+    "vertical": 12014
+  },
+  {
+    "unicode": "U+3338",
+    "character": "㌸",
+    "horizontal": 11932,
+    "vertical": 12016
+  },
+  {
+    "unicode": "U+3339",
+    "character": "㌹",
+    "horizontal": 8046,
+    "vertical": 8343
+  },
+  {
+    "unicode": "U+333A",
+    "character": "㌺",
+    "horizontal": 11933,
+    "vertical": 12017
+  },
+  {
+    "unicode": "U+333B",
+    "character": "㌻",
+    "horizontal": 8047,
+    "vertical": 8349
+  },
+  {
+    "unicode": "U+333C",
+    "character": "㌼",
+    "horizontal": 11926,
+    "vertical": 12010
+  },
+  {
+    "unicode": "U+333D",
+    "character": "㌽",
+    "horizontal": 11934,
+    "vertical": 12018
+  },
+  {
+    "unicode": "U+3341",
+    "character": "㍁",
+    "horizontal": 11935,
+    "vertical": 12019
+  },
+  {
+    "unicode": "U+3342",
+    "character": "㍂",
+    "horizontal": 8045,
+    "vertical": 8347
+  },
+  {
+    "unicode": "U+3347",
+    "character": "㍇",
+    "horizontal": 8050,
+    "vertical": 8357
+  },
+  {
+    "unicode": "U+3348",
+    "character": "㍈",
+    "horizontal": 11943,
+    "vertical": 12027
+  },
+  {
+    "unicode": "U+3349",
+    "character": "㍉",
+    "horizontal": 7585,
+    "vertical": 7940
+  },
+  {
+    "unicode": "U+334A",
+    "character": "㍊",
+    "horizontal": 7599,
+    "vertical": 7954
+  },
+  {
+    "unicode": "U+334D",
+    "character": "㍍",
+    "horizontal": 7588,
+    "vertical": 7943
+  },
+  {
+    "unicode": "U+334E",
+    "character": "㍎",
+    "horizontal": 8328,
+    "vertical": 8337
+  },
+  {
+    "unicode": "U+3351",
+    "character": "㍑",
+    "horizontal": 7593,
+    "vertical": 7948
+  },
+  {
+    "unicode": "U+3352",
+    "character": "㍒",
+    "horizontal": 11950,
+    "vertical": 12034
+  },
+  {
+    "unicode": "U+3353",
+    "character": "㍓",
+    "horizontal": 11954,
+    "vertical": 12038
+  },
+  {
+    "unicode": "U+3354",
+    "character": "㍔",
+    "horizontal": 11951,
+    "vertical": 12035
+  },
+  {
+    "unicode": "U+3357",
+    "character": "㍗",
+    "horizontal": 8044,
+    "vertical": 8344
+  },
+  {
+    "unicode": "U+337B",
+    "character": "㍻",
+    "horizontal": 8323,
+    "vertical": 12044
+  },
+  {
+    "unicode": "U+337C",
+    "character": "㍼",
+    "horizontal": 7623,
+    "vertical": 12043
+  },
+  {
+    "unicode": "U+337D",
+    "character": "㍽",
+    "horizontal": 7622,
+    "vertical": 12042
+  },
+  {
+    "unicode": "U+337E",
+    "character": "㍾",
+    "horizontal": 7621,
+    "vertical": 12041
+  },
+  {
+    "unicode": "U+337F",
+    "character": "㍿",
+    "horizontal": 8054,
+    "vertical": 8324
+  },
+  {
+    "unicode": "U+1B132",
+    "character": "𛄲",
+    "horizontal": 12269,
+    "vertical": 12270
+  },
+  {
+    "unicode": "U+1B155",
+    "character": "𛅕",
+    "horizontal": 12271,
+    "vertical": 12272
+  },
+  {
+    "unicode": "U+FF0C",
+    "character": "，",
+    "horizontal": 636,
+    "vertical": 8268
+  },
+  {
+    "unicode": "U+FF0E",
+    "character": "．",
+    "horizontal": 637,
+    "vertical": 8274
+  },
+  {
+    "unicode": "U+FF1A",
+    "character": "：",
+    "horizontal": 639,
+    "vertical": 12101
+  },
+  {
+    "unicode": "U+FF1D",
+    "character": "＝",
+    "horizontal": 697,
+    "vertical": 7917
+  },
+  {
+    "unicode": "U+FF3B",
+    "character": "［",
+    "horizontal": 678,
+    "vertical": 7903
+  },
+  {
+    "unicode": "U+FF3D",
+    "character": "］",
+    "horizontal": 679,
+    "vertical": 7904
+  },
+  {
+    "unicode": "U+FF3F",
+    "character": "＿",
+    "horizontal": 650,
+    "vertical": 7890
+  },
+  {
+    "unicode": "U+FF5B",
+    "character": "｛",
+    "horizontal": 680,
+    "vertical": 7905
+  },
+  {
+    "unicode": "U+FF5C",
+    "character": "｜",
+    "horizontal": 667,
+    "vertical": 7896
+  },
+  {
+    "unicode": "U+FF5D",
+    "character": "｝",
+    "horizontal": 681,
+    "vertical": 7906
+  },
+  {
+    "unicode": "U+FF5E",
+    "character": "～",
+    "horizontal": 665,
+    "vertical": 7894
+  },
+  {
+    "unicode": "U+FFE3",
+    "character": "￣",
+    "horizontal": 649,
+    "vertical": 7889
+  },
+  {
+    "unicode": "U+23B0",
+    "character": "⎰",
+    "horizontal": 16312,
+    "vertical": 16350
+  },
+  {
+    "unicode": "U+23B1",
+    "character": "⎱",
+    "horizontal": 16313,
+    "vertical": 16351
+  },
+  {
+    "unicode": "U+2500",
+    "character": "─",
+    "horizontal": 7479,
+    "vertical": 7481
+  },
+  {
+    "unicode": "U+2501",
+    "character": "━",
+    "horizontal": 7480,
+    "vertical": 7482
+  },
+  {
+    "unicode": "U+2502",
+    "character": "│",
+    "horizontal": 7481,
+    "vertical": 7479
+  },
+  {
+    "unicode": "U+2503",
+    "character": "┃",
+    "horizontal": 7482,
+    "vertical": 7480
+  },
+  {
+    "unicode": "U+2504",
+    "character": "┄",
+    "horizontal": 7483,
+    "vertical": 7485
+  },
+  {
+    "unicode": "U+2505",
+    "character": "┅",
+    "horizontal": 7484,
+    "vertical": 7486
+  },
+  {
+    "unicode": "U+2506",
+    "character": "┆",
+    "horizontal": 7485,
+    "vertical": 7483
+  },
+  {
+    "unicode": "U+2507",
+    "character": "┇",
+    "horizontal": 7486,
+    "vertical": 7484
+  },
+  {
+    "unicode": "U+2508",
+    "character": "┈",
+    "horizontal": 7487,
+    "vertical": 7489
+  },
+  {
+    "unicode": "U+2509",
+    "character": "┉",
+    "horizontal": 7488,
+    "vertical": 7490
+  },
+  {
+    "unicode": "U+250A",
+    "character": "┊",
+    "horizontal": 7489,
+    "vertical": 7487
+  },
+  {
+    "unicode": "U+250B",
+    "character": "┋",
+    "horizontal": 7490,
+    "vertical": 7488
+  },
+  {
+    "unicode": "U+2523",
+    "character": "┣",
+    "horizontal": 7514,
+    "vertical": 7530
+  },
+  {
+    "unicode": "U+2524",
+    "character": "┤",
+    "horizontal": 7515,
+    "vertical": 7531
+  },
+  {
+    "unicode": "U+252D",
+    "character": "┭",
+    "horizontal": 7524,
+    "vertical": 7517
+  },
+  {
+    "unicode": "U+252E",
+    "character": "┮",
+    "horizontal": 7525,
+    "vertical": 7518
+  },
+  {
+    "unicode": "U+252F",
+    "character": "┯",
+    "horizontal": 7526,
+    "vertical": 7519
+  },
+  {
+    "unicode": "U+2531",
+    "character": "┱",
+    "horizontal": 7528,
+    "vertical": 7520
+  },
+  {
+    "unicode": "U+2532",
+    "character": "┲",
+    "horizontal": 7529,
+    "vertical": 7521
+  },
+  {
+    "unicode": "U+2533",
+    "character": "┳",
+    "horizontal": 7530,
+    "vertical": 7522
+  },
+  {
+    "unicode": "U+2535",
+    "character": "┵",
+    "horizontal": 7532,
+    "vertical": 7509
+  },
+  {
+    "unicode": "U+2536",
+    "character": "┶",
+    "horizontal": 7533,
+    "vertical": 7510
+  },
+  {
+    "unicode": "U+2537",
+    "character": "┷",
+    "horizontal": 7534,
+    "vertical": 7511
+  },
+  {
+    "unicode": "U+2539",
+    "character": "┹",
+    "horizontal": 7536,
+    "vertical": 7512
+  },
+  {
+    "unicode": "U+253A",
+    "character": "┺",
+    "horizontal": 7537,
+    "vertical": 7513
+  },
+  {
+    "unicode": "U+253B",
+    "character": "┻",
+    "horizontal": 7538,
+    "vertical": 7514
+  },
+  {
+    "unicode": "U+253D",
+    "character": "┽",
+    "horizontal": 7540,
+    "vertical": 7543
+  },
+  {
+    "unicode": "U+253E",
+    "character": "┾",
+    "horizontal": 7541,
+    "vertical": 7544
+  },
+  {
+    "unicode": "U+253F",
+    "character": "┿",
+    "horizontal": 7542,
+    "vertical": 7545
+  },
+  {
+    "unicode": "U+2549",
+    "character": "╉",
+    "horizontal": 7552,
+    "vertical": 7550
+  },
+  {
+    "unicode": "U+254A",
+    "character": "╊",
+    "horizontal": 7553,
+    "vertical": 7551
+  },
+  {
+    "unicode": "U+3001",
+    "character": "、",
+    "horizontal": 634,
+    "vertical": 7887
+  },
+  {
+    "unicode": "U+3002",
+    "character": "。",
+    "horizontal": 635,
+    "vertical": 7888
+  },
+  {
+    "unicode": "U+3008",
+    "character": "〈",
+    "horizontal": 682,
+    "vertical": 7907
+  },
+  {
+    "unicode": "U+3009",
+    "character": "〉",
+    "horizontal": 683,
+    "vertical": 7908
+  },
+  {
+    "unicode": "U+300A",
+    "character": "《",
+    "horizontal": 684,
+    "vertical": 7909
+  },
+  {
+    "unicode": "U+300B",
+    "character": "》",
+    "horizontal": 685,
+    "vertical": 7910
+  },
+  {
+    "unicode": "U+300C",
+    "character": "「",
+    "horizontal": 686,
+    "vertical": 7911
+  },
+  {
+    "unicode": "U+300D",
+    "character": "」",
+    "horizontal": 687,
+    "vertical": 7912
+  },
+  {
+    "unicode": "U+300E",
+    "character": "『",
+    "horizontal": 688,
+    "vertical": 7913
+  },
+  {
+    "unicode": "U+300F",
+    "character": "』",
+    "horizontal": 689,
+    "vertical": 7914
+  },
+  {
+    "unicode": "U+3010",
+    "character": "【",
+    "horizontal": 690,
+    "vertical": 7915
+  },
+  {
+    "unicode": "U+3011",
+    "character": "】",
+    "horizontal": 691,
+    "vertical": 7916
+  },
+  {
+    "unicode": "U+3014",
+    "character": "〔",
+    "horizontal": 676,
+    "vertical": 7901
+  },
+  {
+    "unicode": "U+3015",
+    "character": "〕",
+    "horizontal": 677,
+    "vertical": 7902
+  },
+  {
+    "unicode": "U+3016",
+    "character": "〖",
+    "horizontal": 16197,
+    "vertical": 16329
+  },
+  {
+    "unicode": "U+3017",
+    "character": "〗",
+    "horizontal": 16198,
+    "vertical": 16330
+  },
+  {
+    "unicode": "U+3018",
+    "character": "〘",
+    "horizontal": 12129,
+    "vertical": 12139
+  },
+  {
+    "unicode": "U+3019",
+    "character": "〙",
+    "horizontal": 12130,
+    "vertical": 12140
+  },
+  {
+    "unicode": "U+3095",
+    "character": "ゕ",
+    "horizontal": 7959,
+    "vertical": 8264
+  },
+  {
+    "unicode": "U+3096",
+    "character": "ゖ",
+    "horizontal": 7960,
+    "vertical": 8265
+  },
+  {
+    "unicode": "U+30F5",
+    "character": "ヵ",
+    "horizontal": 1009,
+    "vertical": 7938
+  },
+  {
+    "unicode": "U+30F6",
+    "character": "ヶ",
+    "horizontal": 1010,
+    "vertical": 7939
+  },
+  {
+    "unicode": "U+31F0",
+    "character": "ㇰ",
+    "horizontal": 16236,
+    "vertical": 16333
+  },
+  {
+    "unicode": "U+31F1",
+    "character": "ㇱ",
+    "horizontal": 16237,
+    "vertical": 16334
+  },
+  {
+    "unicode": "U+31F2",
+    "character": "ㇲ",
+    "horizontal": 16238,
+    "vertical": 16335
+  },
+  {
+    "unicode": "U+31F3",
+    "character": "ㇳ",
+    "horizontal": 16239,
+    "vertical": 16336
+  },
+  {
+    "unicode": "U+31F4",
+    "character": "ㇴ",
+    "horizontal": 16240,
+    "vertical": 16337
+  },
+  {
+    "unicode": "U+31F5",
+    "character": "ㇵ",
+    "horizontal": 16241,
+    "vertical": 16338
+  },
+  {
+    "unicode": "U+31F6",
+    "character": "ㇶ",
+    "horizontal": 16242,
+    "vertical": 16339
+  },
+  {
+    "unicode": "U+31F7",
+    "character": "ㇷ",
+    "horizontal": 16243,
+    "vertical": 16340
+  },
+  {
+    "unicode": "U+31F8",
+    "character": "ㇸ",
+    "horizontal": 16244,
+    "vertical": 16341
+  },
+  {
+    "unicode": "U+31F9",
+    "character": "ㇹ",
+    "horizontal": 16245,
+    "vertical": 16342
+  },
+  {
+    "unicode": "U+31FA",
+    "character": "ㇺ",
+    "horizontal": 16247,
+    "vertical": 16344
+  },
+  {
+    "unicode": "U+31FB",
+    "character": "ㇻ",
+    "horizontal": 16248,
+    "vertical": 16345
+  },
+  {
+    "unicode": "U+31FC",
+    "character": "ㇼ",
+    "horizontal": 16249,
+    "vertical": 16346
+  },
+  {
+    "unicode": "U+31FD",
+    "character": "ㇽ",
+    "horizontal": 16250,
+    "vertical": 16347
+  },
+  {
+    "unicode": "U+31FE",
+    "character": "ㇾ",
+    "horizontal": 16251,
+    "vertical": 16348
+  },
+  {
+    "unicode": "U+31FF",
+    "character": "ㇿ",
+    "horizontal": 16252,
+    "vertical": 16349
+  },
+  {
+    "unicode": "U+3301",
+    "character": "㌁",
+    "horizontal": 11874,
+    "vertical": 11958
+  },
+  {
+    "unicode": "U+3302",
+    "character": "㌂",
+    "horizontal": 11875,
+    "vertical": 11959
+  },
+  {
+    "unicode": "U+330E",
+    "character": "㌎",
+    "horizontal": 11889,
+    "vertical": 11973
+  },
+  {
+    "unicode": "U+330F",
+    "character": "㌏",
+    "horizontal": 11890,
+    "vertical": 11974
+  },
+  {
+    "unicode": "U+3310",
+    "character": "㌐",
+    "horizontal": 11891,
+    "vertical": 11975
+  },
+  {
+    "unicode": "U+3311",
+    "character": "㌑",
+    "horizontal": 11892,
+    "vertical": 11976
+  },
+  {
+    "unicode": "U+3312",
+    "character": "㌒",
+    "horizontal": 11893,
+    "vertical": 11977
+  },
+  {
+    "unicode": "U+3313",
+    "character": "㌓",
+    "horizontal": 11894,
+    "vertical": 11978
+  },
+  {
+    "unicode": "U+331A",
+    "character": "㌚",
+    "horizontal": 11900,
+    "vertical": 11984
+  },
+  {
+    "unicode": "U+331B",
+    "character": "㌛",
+    "horizontal": 11901,
+    "vertical": 11985
+  },
+  {
+    "unicode": "U+331C",
+    "character": "㌜",
+    "horizontal": 11902,
+    "vertical": 11986
+  },
+  {
+    "unicode": "U+331D",
+    "character": "㌝",
+    "horizontal": 11903,
+    "vertical": 11987
+  },
+  {
+    "unicode": "U+331F",
+    "character": "㌟",
+    "horizontal": 11904,
+    "vertical": 11988
+  },
+  {
+    "unicode": "U+3320",
+    "character": "㌠",
+    "horizontal": 11905,
+    "vertical": 11989
+  },
+  {
+    "unicode": "U+3321",
+    "character": "㌡",
+    "horizontal": 11906,
+    "vertical": 11990
+  },
+  {
+    "unicode": "U+3328",
+    "character": "㌨",
+    "horizontal": 11912,
+    "vertical": 11996
+  },
+  {
+    "unicode": "U+3329",
+    "character": "㌩",
+    "horizontal": 11913,
+    "vertical": 11997
+  },
+  {
+    "unicode": "U+332E",
+    "character": "㌮",
+    "horizontal": 11918,
+    "vertical": 12002
+  },
+  {
+    "unicode": "U+332F",
+    "character": "㌯",
+    "horizontal": 11919,
+    "vertical": 12003
+  },
+  {
+    "unicode": "U+3330",
+    "character": "㌰",
+    "horizontal": 11920,
+    "vertical": 12004
+  },
+  {
+    "unicode": "U+3334",
+    "character": "㌴",
+    "horizontal": 11924,
+    "vertical": 12008
+  },
+  {
+    "unicode": "U+3335",
+    "character": "㌵",
+    "horizontal": 11925,
+    "vertical": 12009
+  },
+  {
+    "unicode": "U+333E",
+    "character": "㌾",
+    "horizontal": 11936,
+    "vertical": 12020
+  },
+  {
+    "unicode": "U+333F",
+    "character": "㌿",
+    "horizontal": 11937,
+    "vertical": 12021
+  },
+  {
+    "unicode": "U+3340",
+    "character": "㍀",
+    "horizontal": 11938,
+    "vertical": 12022
+  },
+  {
+    "unicode": "U+3343",
+    "character": "㍃",
+    "horizontal": 11939,
+    "vertical": 12023
+  },
+  {
+    "unicode": "U+3344",
+    "character": "㍄",
+    "horizontal": 11940,
+    "vertical": 12024
+  },
+  {
+    "unicode": "U+3345",
+    "character": "㍅",
+    "horizontal": 11941,
+    "vertical": 12025
+  },
+  {
+    "unicode": "U+3346",
+    "character": "㍆",
+    "horizontal": 11942,
+    "vertical": 12026
+  },
+  {
+    "unicode": "U+334B",
+    "character": "㍋",
+    "horizontal": 11944,
+    "vertical": 12028
+  },
+  {
+    "unicode": "U+334C",
+    "character": "㍌",
+    "horizontal": 11945,
+    "vertical": 12029
+  },
+  {
+    "unicode": "U+334F",
+    "character": "㍏",
+    "horizontal": 11946,
+    "vertical": 12030
+  },
+  {
+    "unicode": "U+3350",
+    "character": "㍐",
+    "horizontal": 11947,
+    "vertical": 12031
+  },
+  {
+    "unicode": "U+3355",
+    "character": "㍕",
+    "horizontal": 11955,
+    "vertical": 12039
+  },
+  {
+    "unicode": "U+3356",
+    "character": "㍖",
+    "horizontal": 11956,
+    "vertical": 12040
+  },
+  {
+    "unicode": "U+FF08",
+    "character": "（",
+    "horizontal": 674,
+    "vertical": 7899
+  },
+  {
+    "unicode": "U+FF09",
+    "character": "）",
+    "horizontal": 675,
+    "vertical": 7900
+  },
+  {
+    "unicode": "U+FF5F",
+    "character": "｟",
+    "horizontal": 12131,
+    "vertical": 12141
+  },
+  {
+    "unicode": "U+FF60",
+    "character": "｠",
+    "horizontal": 12132,
+    "vertical": 12142
+  }
+]

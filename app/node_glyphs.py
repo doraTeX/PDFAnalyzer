@@ -1,0 +1,181 @@
+"""Resolve original text operands to font glyphs, preserving occurrence order."""
+import json
+from pathlib import Path
+from app.font_geometry import unicode_info
+from pypdf import PdfReader
+from pypdf.generic import IndirectObject, ContentStream
+from pdfminer.cmapdb import CMapDB
+from pdfminer.encodingdb import ENCODING
+from app.font_tounicode import mappings, StandardEncoding, MacRoman, parse_type1, CFFFontSet, BytesIO
+
+LIMIT=20000
+INITIAL_SCAN_LIMIT=5000
+
+class InvalidNodeContext(ValueError):
+    pass
+
+def text_operation(reader, context, cache):
+    key=(context['stream'],context['generation'])
+    try:
+        if key not in cache:
+            stream=reader.get_object(IndirectObject(*key,reader))
+            if not hasattr(stream,'get_data'):raise InvalidNodeContext()
+            cache[key]=ContentStream(stream,reader,forced_encoding='bytes').operations
+        index=context['index']
+        if index<0:raise InvalidNodeContext()
+        operands,operator=cache[key][index]
+        if operator not in (b'TJ',b'Tj',b"'",b'"') or not operands:raise InvalidNodeContext()
+        return operands,operator
+    except (KeyError,IndexError,TypeError,AttributeError,ValueError) as exc:
+        raise InvalidNodeContext('invalidNodeContext') from exc
+
+
+def node_glyphs(source, objnum, generation, context, listing, password='', *, reader=None, cache=None):
+    if reader is None:
+        reader=PdfReader(source)
+        if reader.is_encrypted:reader.decrypt(password)
+    font=reader.get_object(IndirectObject(objnum,generation,reader))
+    operands,operator=text_operation(reader,context,{} if cache is None else cache)
+    parts=operands[0] if operator==b'TJ' else [operands[-1]]
+    glyphs=listing.get('glyphs',[])
+    if listing['font'].get('Fonts'):
+        glyphs=[dict(g,font_index=i) for i,f in enumerate(listing['font']['Fonts'].values()) for g in f.get('Charset',[])]
+    byname={g['Name']:g for g in glyphs}
+    bycid={}
+    for g in glyphs:
+        for cid in g.get('cids', [g['cid']] if g.get('cid') is not None else []):bycid[cid]=g
+    composite=font.get('/Subtype')=='/Type0'
+    encoding=font.get('/Encoding')
+    names={}
+    cmap=None
+    if composite:
+        if encoding not in ('/Identity-H','/Identity-V'):
+            if not isinstance(encoding,str):raise ValueError('Embedded Encoding CMap is not supported for node glyph analysis')
+            cmap=CMapDB.get_cmap(encoding.lstrip('/')).code2cid
+    else:
+        descriptor=font['/FontDescriptor'] if '/FontDescriptor' in font else {}
+        program=descriptor.get('/FontFile',descriptor.get('/FontFile3',descriptor.get('/FontFile2')))
+        program=program.get_object() if program else None
+        base=encoding.get_object() if encoding is not None else None
+        base=base.get('/BaseEncoding') if isinstance(base,dict) else base
+        # PDF standard encodings specify glyph names, not a Unicode reverse guess.
+        if base=='/WinAnsiEncoding':
+            names={win:byname.get(name) for name,standard,mac,win,pdf in ENCODING if win is not None}
+        vector=None
+        if base=='/StandardEncoding':vector=StandardEncoding
+        elif base=='/MacRomanEncoding':vector=MacRoman
+        elif encoding is None and program is not None:
+            raw=program.get_data()
+            if '/Length2' in program or raw.startswith(b'%!PS'):
+                vector=parse_type1(raw).font.get('Encoding')
+            elif program.get('/Subtype')=='/Type1C':
+                cff=CFFFontSet();cff.decompile(BytesIO(raw),None)
+                vector=cff[cff.fontNames[0]].Encoding
+                if vector=='StandardEncoding':vector=StandardEncoding
+        if isinstance(vector,list):
+            names={code:byname.get(name) for code,name in enumerate(vector)}
+        if isinstance(encoding.get_object() if encoding is not None else None,dict):
+            pos=0
+            for item in encoding.get_object().get('/Differences',[]):
+                if isinstance(item,int):pos=item
+                else:names[pos]=byname.get(str(item).lstrip('/'));pos+=1
+    unicode={}
+    if '/ToUnicode' in font:
+        try:unicode=mappings(font['/ToUnicode'])
+        except (ValueError,KeyError,IndexError,TypeError,OverflowError):pass
+    entries=[];occurrence=0;truncated=False
+    for part_index,part in enumerate(parts):
+        if len(entries)>=LIMIT:truncated=True;break
+        if isinstance(part,(int,float)):
+            entries.append({'kind':'adjustment','value':float(part),'part':part_index});continue
+        raw=bytes(part)
+        entries.append({'kind':'string','part':part_index,'bytes':len(raw)})
+        offset=0
+        while offset<len(raw):
+            if len(entries)>=LIMIT:truncated=True;break
+            start=offset;cid=None
+            if not composite:
+                offset+=1;g=names.get(raw[start])
+            elif cmap is None:
+                offset=min(len(raw),offset+2)
+                cid=int.from_bytes(raw[start:offset],'big') if offset-start==2 else None
+                g=bycid.get(cid)
+            else:
+                node=cmap
+                while offset<len(raw) and isinstance(node,dict):
+                    node=node.get(raw[offset]);offset+=1
+                    if node is None:break
+                cid=node if isinstance(node,int) else None;g=bycid.get(cid)
+            if listing.get('cid_only') and cid is not None:
+                g={'Name':'__cid__','cid':cid,**unicode_info('cid'+str(cid),listing['font'].get('ROS'))}
+            code=raw[start:offset];occurrence+=1
+            entries.append({'kind':'glyph','occurrence':occurrence,'part':part_index,'offset':start,
+                            'code':code.hex().upper(),'cid':cid,'text':unicode.get(code),
+                            'glyph':g,'status':'mapped' if g else 'unresolved'})
+    return {'operator':operator.decode(),'entries':entries,'truncated':truncated}
+
+
+def initial_cid_index(manifest):
+    """Bounded occurrence index written once during analysis, without PDF text."""
+    fonts={};scanned=0
+    for page in manifest.get('pages', []):
+        stack=iter_rows(page.get('rows', []))
+        for row in stack:
+            scanned+=1
+            if scanned>LIMIT:return {'fonts':fonts,'complete':False}
+            if row.get('operator') not in ('Tj','TJ',"'",'"'):continue
+            target=row.get('font',{}).get('ref')
+            if not target:continue
+            record=fonts.setdefault(target,{'contexts':[],'complete':True})
+            if len(record['contexts'])>=INITIAL_SCAN_LIMIT:
+                record['complete']=False;continue
+            num,gen,_=row['stream'].split()
+            record['contexts'].append({'page':page['number'],'stream':int(num),
+                                       'generation':int(gen),'index':row['index']})
+    return {'fonts':fonts,'complete':True}
+
+
+def iter_rows(rows):
+    # Iterator stack avoids copying all siblings and preserves Form occurrence order.
+    stack=[iter(rows)]
+    while stack:
+        row=next(stack[-1],None)
+        if row is None:stack.pop();continue
+        yield row
+        if row.get('children'):stack.append(iter(row['children']))
+
+
+def first_used_cid(source, objnum, generation, listing, password=''):
+    """Parse each stream at most once; cap automatic discovery, never guess CID 0."""
+    index_path=Path(source).with_name('initial-cid-index.json')
+    if index_path.exists():
+        index=json.loads(index_path.read_text())
+    else:
+        # Compatibility for older analysis results: never load a huge manifest here.
+        manifest_path=Path(source).with_name('manifest.json')
+        if not manifest_path.exists() or manifest_path.stat().st_size>8*1024*1024:
+            return {'status':'unavailable'}
+        index=initial_cid_index(json.loads(manifest_path.read_text()))
+    record=index['fonts'].get(f'{objnum} {generation} R',{'contexts':[],'complete':True})
+    reader=PdfReader(source)
+    if reader.is_encrypted:reader.decrypt(password)
+    cache={}
+    for item in record['contexts'][:INITIAL_SCAN_LIMIT]:
+        page=item['page'];context={k:item[k] for k in ('stream','generation','index')}
+        try:
+            operands,operator=text_operation(reader,context,cache)
+            parts=operands[0] if operator==b'TJ' else [operands[-1]]
+            # Skip empty text before decoding Encoding/ToUnicode or building glyph maps.
+            # Oversized TJ arrays still go through the existing truncation checks.
+            if len(parts)<LIMIT and all(isinstance(part,(int,float)) or isinstance(part,bytes) and not part for part in parts):
+                continue
+            data=node_glyphs(source,objnum,generation,context,listing,password,reader=reader,cache=cache)
+        except (ValueError,KeyError,TypeError,IndexError,AttributeError,CMapDB.CMapNotFound):
+            return {'status':'unresolved','page':page}
+        for entry in data['entries']:
+            if entry['kind']!='glyph':continue
+            if entry['cid'] is None:return {'status':'unresolved','page':page}
+            return {'status':'available','cid':entry['cid'],'code':entry['code'],
+                    'page':page,'context':context}
+        if data['truncated']:return {'status':'unresolved','page':page}
+    return {'status':'unused' if index['complete'] and record['complete'] else 'unresolved'}

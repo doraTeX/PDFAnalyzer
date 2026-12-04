@@ -1,0 +1,73 @@
+[
+  {
+    "file": "Pillow-build-SOURCE.yaml",
+    "url": "https://raw.githubusercontent.com/pyodide/pyodide-recipes/e0d54c9725445f8caa394bc02a62c2d19e760d4b/packages/Pillow/meta.yaml",
+    "sha256": "8117486302ac3ca249a2ffd6d8c5affb669397bfc285484d1c699598e1b3b4ef"
+  },
+  {
+    "file": "Emscripten-LICENSE",
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/LICENSE",
+    "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+  },
+  {
+    "file": "freetype-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/freetype/freetype/VER-2-13-3/docs/FTL.TXT",
+    "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1"
+  },
+  {
+    "file": "freetype-GPL-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/freetype/freetype/VER-2-13-3/docs/GPLv2.TXT",
+    "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18"
+  },
+  {
+    "file": "libpng-LICENSE",
+    "url": "https://raw.githubusercontent.com/pnggroup/libpng/v1.6.39/LICENSE",
+    "sha256": "dfe5a536b0e5a531f844fb9c101a3089aca60772a503893b8e15f9457e369960"
+  },
+  {
+    "file": "zlib-LICENSE",
+    "url": "https://raw.githubusercontent.com/madler/zlib/v1.3.1/LICENSE",
+    "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243"
+  },
+  {
+    "file": "webp-COPYING",
+    "url": "https://raw.githubusercontent.com/webmproject/libwebp/v1.2.2/COPYING",
+    "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+  },
+  {
+    "file": "webp-PATENTS-NOTICE",
+    "url": "https://raw.githubusercontent.com/webmproject/libwebp/v1.2.2/PATENTS",
+    "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
+  },
+  {
+    "file": "tiff-COPYRIGHT",
+    "url": "https://raw.githubusercontent.com/libsdl-org/libtiff/v4.4.0/COPYRIGHT",
+    "sha256": "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7"
+  },
+  {
+    "file": "freetype-port-SOURCE.py",
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/tools/ports/freetype.py",
+    "sha256": "22e3fc92ccf06589fb3aa75adb0278d54545d904647447552b17e1f0cea031a0"
+  },
+  {
+    "file": "libpng-port-SOURCE.py",
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/tools/ports/libpng.py",
+    "sha256": "c1c85e0b19233dd0b01ad70b0a2cb39e71c4b235e6994b6c0da8a8c74039cc1e"
+  },
+  {
+    "file": "libjpeg-port-SOURCE.py",
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/tools/ports/libjpeg.py",
+    "sha256": "2a73274a980f6fd4206bfa77dd194180ae5b2e5887e0f2bd0673b8dc17c57251"
+  },
+  {
+    "file": "zlib-port-SOURCE.py",
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/tools/ports/zlib.py",
+    "sha256": "c6c8d40ca9d3720b11a72ed5a05a118c5c66e90ba27508ecc4d4f578259695b9"
+  },
+  {
+    "file": "libjpeg-IJG-NOTICE",
+    "url": "https://storage.googleapis.com/webassembly/emscripten-ports/jpegsrc.v9f.tar.gz",
+    "archive_sha512": "7f733d79cf176c690dcf127352f9aa7ec48000455944f286faae606cdeada6f6865b4a3f9f01bda8947b5b1089bb3e52d2b56879b6e871279ec5cbd1829304dc",
+    "sha256": "7c25493a9f64fed34d01445467341bda77bc1cdbeccbe33558659ef173fb9ff2"
+  }
+]

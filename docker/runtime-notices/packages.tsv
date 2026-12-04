@@ -1,0 +1,73 @@
+Package	Version	Origin	License declaration	Build recipe or container source
+alpine-baselayout	3.7.1-r8	alpine-baselayout	GPL-2.0-only	https://raw.githubusercontent.com/alpinelinux/aports/dd4f6c3f0557fbcdaa88494e6de30c9aa7530be1/main/alpine-baselayout/APKBUILD
+alpine-baselayout-data	3.7.1-r8	alpine-baselayout	GPL-2.0-only	https://raw.githubusercontent.com/alpinelinux/aports/dd4f6c3f0557fbcdaa88494e6de30c9aa7530be1/main/alpine-baselayout/APKBUILD
+alpine-keys	2.6-r0	alpine-keys	MIT	https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/APKBUILD
+alpine-release	3.23.3-r0	alpine-base	MIT	https://raw.githubusercontent.com/alpinelinux/aports/18bef9667898195efb5cf29404bdca89f0cae725/main/alpine-base/APKBUILD
+aom-libs	3.13.1-r1	aom	BSD-2-Clause AND custom	https://raw.githubusercontent.com/alpinelinux/aports/d56317c7cb714f6117d429f8e9fc8338ffb1e127/main/aom/APKBUILD
+apk-tools	3.0.3-r1	apk-tools	GPL-2.0-only	https://raw.githubusercontent.com/alpinelinux/aports/b7ab616ba639f0c93be528dfc4f1e0e906a98449/main/apk-tools/APKBUILD
+brotli-libs	1.2.0-r0	brotli	MIT	https://raw.githubusercontent.com/alpinelinux/aports/e1a74d1bc0c4e0308990de2e9ec9d82529fcac8f/main/brotli/APKBUILD
+busybox	1.37.0-r30	busybox	GPL-2.0-only	https://raw.githubusercontent.com/alpinelinux/aports/1e823a60eb85606954b3a5af5f8e5bbd1ea680cf/main/busybox/APKBUILD
+busybox-binsh	1.37.0-r30	busybox	GPL-2.0-only	https://raw.githubusercontent.com/alpinelinux/aports/1e823a60eb85606954b3a5af5f8e5bbd1ea680cf/main/busybox/APKBUILD
+c-ares	1.34.6-r0	c-ares	MIT	https://raw.githubusercontent.com/alpinelinux/aports/121b2aa90d4cdc8c976c36291af9ad83d16c20a9/main/c-ares/APKBUILD
+ca-certificates	20251003-r0	ca-certificates	MPL-2.0 AND MIT	https://raw.githubusercontent.com/alpinelinux/aports/48290b09546213c31c074a3438180e0a2e454a94/main/ca-certificates/APKBUILD
+ca-certificates-bundle	20251003-r0	ca-certificates	MPL-2.0 AND MIT	https://raw.githubusercontent.com/alpinelinux/aports/48290b09546213c31c074a3438180e0a2e454a94/main/ca-certificates/APKBUILD
+curl	8.17.0-r1	curl	curl	https://raw.githubusercontent.com/alpinelinux/aports/5974f8596ef440c6d8229f293905a3ef5f87c49c/main/curl/APKBUILD
+fontconfig	2.17.1-r0	fontconfig	MIT	https://raw.githubusercontent.com/alpinelinux/aports/a4cef7ffeb3d7da066e5e50737a9320d1af7d583/main/fontconfig/APKBUILD
+freetype	2.14.1-r0	freetype	FTL OR GPL-2.0-or-later	https://raw.githubusercontent.com/alpinelinux/aports/021d4507b09a735dfe85e4b4b2b60e90bb5de30a/main/freetype/APKBUILD
+geoip	1.6.12-r6	geoip	LGPL-2.1-or-later	https://raw.githubusercontent.com/alpinelinux/aports/6db81e6559d66572861f28962c24459c4a583da1/main/geoip/APKBUILD
+gettext-envsubst	0.24.1-r1	gettext	GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT	https://raw.githubusercontent.com/alpinelinux/aports/c82bd9e35f215c0e39ee43d1aa8c55c230bfbeec/main/gettext/APKBUILD
+libapk	3.0.3-r1	apk-tools	GPL-2.0-only	https://raw.githubusercontent.com/alpinelinux/aports/b7ab616ba639f0c93be528dfc4f1e0e906a98449/main/apk-tools/APKBUILD
+libavif	1.3.0-r0	libavif	BSD-2-Clause	https://raw.githubusercontent.com/alpinelinux/aports/23cba16117c09dd58b76272a2a83108ce68a357c/main/libavif/APKBUILD
+libbsd	0.12.2-r0	libbsd	BSD-3-Clause	https://raw.githubusercontent.com/alpinelinux/aports/02365e78d654a7beb23fd35d7d69f4a649009ede/main/libbsd/APKBUILD
+libbz2	1.0.8-r6	bzip2	bzip2-1.0.6	https://raw.githubusercontent.com/alpinelinux/aports/33283848034c9885d984c8e8697c645c57324938/main/bzip2/APKBUILD
+libcrypto3	3.5.5-r0	openssl	Apache-2.0	https://raw.githubusercontent.com/alpinelinux/aports/9e1970e03323430e65dfe64e6cefd4b74aa223f0/main/openssl/APKBUILD
+libcurl	8.17.0-r1	curl	curl	https://raw.githubusercontent.com/alpinelinux/aports/5974f8596ef440c6d8229f293905a3ef5f87c49c/main/curl/APKBUILD
+libdav1d	1.5.2-r0	dav1d	BSD-2-Clause	https://raw.githubusercontent.com/alpinelinux/aports/0567d6a87dfd9cd8b674749b073cae7cbeef550e/main/dav1d/APKBUILD
+libedit	20251016.3.1-r0	libedit	BSD-3-Clause	https://raw.githubusercontent.com/alpinelinux/aports/211d61660b4b7daefe3bb0fff0e99264234c63fe/main/libedit/APKBUILD
+libexpat	2.7.5-r0	expat	MIT	https://raw.githubusercontent.com/alpinelinux/aports/97a106c89c281978af56aab7a2521c3853967ad0/main/expat/APKBUILD
+libgcc	15.2.0-r2	gcc	GPL-2.0-or-later AND LGPL-2.1-or-later	https://raw.githubusercontent.com/alpinelinux/aports/7fa6e7fd3465c5ff89cc33a56d20bf4d59105aaf/main/gcc/APKBUILD
+libgd	2.3.3-r10	gd	GD	https://raw.githubusercontent.com/alpinelinux/aports/bf4ebac970366eda6cc26aa61c8dddae0d6916ee/main/gd/APKBUILD
+libice	1.1.2-r0	libice	X11	https://raw.githubusercontent.com/alpinelinux/aports/d4941e833167c30aa1172e6d8420d084698254ab/main/libice/APKBUILD
+libidn2	2.3.8-r0	libidn2	GPL-2.0-or-later OR LGPL-3.0-or-later	https://raw.githubusercontent.com/alpinelinux/aports/8240e09aa2fdd8f9979b2016be082273965aff0c/main/libidn2/APKBUILD
+libintl	0.24.1-r1	gettext	LGPL-2.1-or-later	https://raw.githubusercontent.com/alpinelinux/aports/c82bd9e35f215c0e39ee43d1aa8c55c230bfbeec/main/gettext/APKBUILD
+libjpeg-turbo	3.1.2-r0	libjpeg-turbo	BSD-3-Clause AND IJG AND Zlib	https://raw.githubusercontent.com/alpinelinux/aports/2398baae02b58ff3a036914305607a6c573fba68/main/libjpeg-turbo/APKBUILD
+libmd	1.1.0-r0	libmd	BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain	https://raw.githubusercontent.com/alpinelinux/aports/73e716067b9edc32c4cc7818cb7d206e57fdde15/main/libmd/APKBUILD
+libncursesw	6.5_p20251123-r0	ncurses	X11	https://raw.githubusercontent.com/alpinelinux/aports/f7479f62dcb52ace52d99650c80de275010ec3ac/main/ncurses/APKBUILD
+libpng	1.6.55-r0	libpng	Libpng	https://raw.githubusercontent.com/alpinelinux/aports/6b3b6ebaacac6881c35dac9eb8fa5b8878127def/main/libpng/APKBUILD
+libpsl	0.21.5-r3	libpsl	MIT	https://raw.githubusercontent.com/alpinelinux/aports/6bd45b53fb316dc01bda59f5feaf1e127eb64f22/main/libpsl/APKBUILD
+libsharpyuv	1.6.0-r0	libwebp	BSD-3-Clause	https://raw.githubusercontent.com/alpinelinux/aports/af8b48fabd19b69b00f5efe192f461896a38cf74/main/libwebp/APKBUILD
+libsm	1.2.6-r0	libsm	MIT	https://raw.githubusercontent.com/alpinelinux/aports/4eaa957537767ad0344894ad0e609068b26bf85d/main/libsm/APKBUILD
+libssl3	3.5.5-r0	openssl	Apache-2.0	https://raw.githubusercontent.com/alpinelinux/aports/9e1970e03323430e65dfe64e6cefd4b74aa223f0/main/openssl/APKBUILD
+libstdc++	15.2.0-r2	gcc	GPL-2.0-or-later AND LGPL-2.1-or-later	https://raw.githubusercontent.com/alpinelinux/aports/7fa6e7fd3465c5ff89cc33a56d20bf4d59105aaf/main/gcc/APKBUILD
+libunistring	1.4.1-r0	libunistring	GPL-2.0-or-later OR LGPL-3.0-or-later	https://raw.githubusercontent.com/alpinelinux/aports/cd5407e1341869af38d836fe83f9dbc98799f43a/main/libunistring/APKBUILD
+libuuid	2.41.2-r0	util-linux	BSD-3-Clause	https://raw.githubusercontent.com/alpinelinux/aports/9d3cf80b16f3800d8185e277273d3e72b7ba3ba8/main/util-linux/APKBUILD
+libwebp	1.6.0-r0	libwebp	BSD-3-Clause	https://raw.githubusercontent.com/alpinelinux/aports/af8b48fabd19b69b00f5efe192f461896a38cf74/main/libwebp/APKBUILD
+libx11	1.8.12-r1	libx11	X11	https://raw.githubusercontent.com/alpinelinux/aports/052db120ba31c42adbabf71c79f7192b769afc87/main/libx11/APKBUILD
+libxau	1.0.12-r0	libxau	MIT	https://raw.githubusercontent.com/alpinelinux/aports/6bd45b53fb316dc01bda59f5feaf1e127eb64f22/main/libxau/APKBUILD
+libxcb	1.17.0-r1	libxcb	MIT	https://raw.githubusercontent.com/alpinelinux/aports/31f4b3d77ed540ea6a73d15be18002af5552010c/main/libxcb/APKBUILD
+libxdmcp	1.1.5-r1	libxdmcp	MIT	https://raw.githubusercontent.com/alpinelinux/aports/614e9166706cec427fc3d907b8d981390a42e088/main/libxdmcp/APKBUILD
+libxext	1.3.6-r2	libxext	MIT	https://raw.githubusercontent.com/alpinelinux/aports/614e9166706cec427fc3d907b8d981390a42e088/main/libxext/APKBUILD
+libxml2	2.13.9-r0	libxml2	MIT	https://raw.githubusercontent.com/alpinelinux/aports/56c3dff2709503e52f64876440272098c07e8adb/main/libxml2/APKBUILD
+libxpm	3.5.17-r0	libxpm	X11	https://raw.githubusercontent.com/alpinelinux/aports/1be698a8f385af9d03e946f4ddee9c4c89d4feca/main/libxpm/APKBUILD
+libxslt	1.1.43-r3	libxslt	X11	https://raw.githubusercontent.com/alpinelinux/aports/730f2f5bdc97be98b2beee33f55134c622e6189c/main/libxslt/APKBUILD
+libxt	1.3.1-r0	libxt	MIT	https://raw.githubusercontent.com/alpinelinux/aports/60222ebeadec75e483e49194130c6963d0fcbf75/main/libxt/APKBUILD
+libyuv	0.0.1887.20251502-r1	libyuv	BSD-3-Clause	https://raw.githubusercontent.com/alpinelinux/aports/c0f43e91e43d9f3bc044680db6e90771107ec0d4/main/libyuv/APKBUILD
+musl	1.2.5-r21	musl	MIT	https://raw.githubusercontent.com/alpinelinux/aports/f2036bfe000ab05e1f300c6fce57be3da9db426e/main/musl/APKBUILD
+musl-utils	1.2.5-r21	musl	MIT AND BSD-2-Clause AND GPL-2.0-or-later	https://raw.githubusercontent.com/alpinelinux/aports/f2036bfe000ab05e1f300c6fce57be3da9db426e/main/musl/APKBUILD
+ncurses-terminfo-base	6.5_p20251123-r0	ncurses	X11	https://raw.githubusercontent.com/alpinelinux/aports/f7479f62dcb52ace52d99650c80de275010ec3ac/main/ncurses/APKBUILD
+nghttp2-libs	1.68.0-r0	nghttp2	MIT	https://raw.githubusercontent.com/alpinelinux/aports/9892659cc676556ac070a7126cb7f59b7e24627f/main/nghttp2/APKBUILD
+nghttp3	1.13.1-r0	nghttp3	MIT	https://raw.githubusercontent.com/alpinelinux/aports/94242cb63e58bbace9c1ad76023d7467e5d09e6b/main/nghttp3/APKBUILD
+nginx	1.28.3-r1	nginx	2-clause BSD-like license	https://github.com/nginx/docker-nginx
+nginx-module-acme	1.28.3.0.3.1-r1	nginx-module-acme	2-clause BSD-like license	https://github.com/nginx/docker-nginx
+nginx-module-geoip	1.28.3-r1	nginx-module-geoip	2-clause BSD-like license	https://github.com/nginx/docker-nginx
+nginx-module-image-filter	1.28.3-r1	nginx-module-image-filter	2-clause BSD-like license	https://github.com/nginx/docker-nginx
+nginx-module-njs	1.28.3.0.9.6-r1	nginx-module-njs	2-clause BSD-like license	https://github.com/nginx/docker-nginx
+nginx-module-xslt	1.28.3-r1	nginx-module-xslt	2-clause BSD-like license	https://github.com/nginx/docker-nginx
+pcre2	10.47-r0	pcre2	BSD-3-Clause	https://raw.githubusercontent.com/alpinelinux/aports/91bb31c9d95cf6addc2fb2454bc484f7d3a27ec7/main/pcre2/APKBUILD
+scanelf	1.3.8-r2	pax-utils	GPL-2.0-only	https://raw.githubusercontent.com/alpinelinux/aports/3912b4fa83437852312ad3c37a00229ff59fab1c/main/pax-utils/APKBUILD
+ssl_client	1.37.0-r30	busybox	GPL-2.0-only	https://raw.githubusercontent.com/alpinelinux/aports/1e823a60eb85606954b3a5af5f8e5bbd1ea680cf/main/busybox/APKBUILD
+tiff	4.7.1-r0	tiff	libtiff	https://raw.githubusercontent.com/alpinelinux/aports/259914876552dabe6576835e874adc99129b58ae/main/tiff/APKBUILD
+tzdata	2026a-r0	tzdata	Public-Domain	https://raw.githubusercontent.com/alpinelinux/aports/d24914579b7de16dfe3f55c96b51e47b64e91409/main/tzdata/APKBUILD
+xz-libs	5.8.2-r0	xz	GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later	https://raw.githubusercontent.com/alpinelinux/aports/cc9bc015d3f4556c7205d4700e9c76fe7b718e12/main/xz/APKBUILD
+zlib	1.3.1-r2	zlib	Zlib	https://raw.githubusercontent.com/alpinelinux/aports/4c2722e7ecc1c5e3ba882429044a101497121223/main/zlib/APKBUILD
+zstd-libs	1.5.7-r2	zstd	BSD-3-Clause OR GPL-2.0-or-later	https://raw.githubusercontent.com/alpinelinux/aports/3c6e2ee2b16f403d53eab39c4426eb61f003c322/main/zstd/APKBUILD

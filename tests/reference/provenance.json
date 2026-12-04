@@ -1,0 +1,33 @@
+{
+  "revision": "7afe3d68f48ece94826d80613be830a06ed80569",
+  "image_id": "sha256:650db518302adfe1285aa50f38e944ebbdb41991b6b7f4c01fc0b3f9f96e0156",
+  "fixtures": {
+    "unicode-sequences": {
+      "input_sha256": "f8166892342dd07022ceb66a64ef2d3d4d9853b0017821521a59a2d4c465de3c",
+      "reference_sha256": "a9c441185b6d345749a23e80bebb3f56507574413b3281ea373f69c24750b7c6"
+    },
+    "constitution-vertical": {
+      "input_sha256": "fce000117a614e0d6702a526a0b21adab592b240bee53a1d65c10b67c3ca5d47",
+      "reference_sha256": "c43cf21ce906316e8650afe75b770aecc1311770a33b387b5c2bec655f5434fc",
+      "source_revision": "288cede6293e992d337083cef9ad084232633411",
+      "environment": "Local server Python; regenerated after removing sample caption and adding R2L (2026-10-20)"
+    },
+    "five-distinct-boxes": {
+      "input_sha256": "10db3f23508bc6590d07677aa3ce43949211e73fe7e34a2a6aabb5576acade57",
+      "reference_sha256": "39e763e0db5f48282ab93435e7ef8773364a59b100805fdfed596ba575f7ef62"
+    },
+    "pi": {
+      "input_sha256": "14f21aafe44317fad062413cbfd0c17a19f20078952a1c7897a62714eaf8bf3f",
+      "reference_sha256": "8f23ae9ec57c02f0aa9db5cfc5b60f0aad27e398e8425e0b2ae0238935efd329"
+    },
+    "encrypted": {
+      "input_sha256": "60e9aa4a884e2dcf162f05258d1140622c93d8df4571ff111d0e723c14f01a2b",
+      "reference_sha256": "bb8802db31b3132e2dadc263f4f2824e0e825740e8c109e8e43386dfa1869978"
+    },
+    "probe": {
+      "input_sha256": "be1d9de81e968b5b090cb52c53b76595e824dae918aac032b45d9d3f4949030d",
+      "reference_sha256": "a1d0965dc78f587033473774630de147746a128fac3d10b3f40e7764ac9ff42a"
+    }
+  },
+  "lazy_reference_sha256": "40ad094a057639e9b8ad3fc9a2304451cfc4494cd09c9b498e066c175df76273"
+}

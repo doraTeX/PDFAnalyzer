@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PDF Analyzer</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="open-start-screen" class="brand" type="button" aria-label="PDF Analyzer：開始画面を開く" title="開始画面を開く" data-i18n-aria="openStartScreenLabel" data-i18n-title="openStartScreen"><img src="/static/logo.svg" width="30" height="30" alt="" /><span data-i18n="appTitle">PDF Analyzer</span></button>
+      <div class="document-heading">
+        <span id="filename">ファイル未選択</span>
+        <nav id="document-tools" hidden data-i18n-aria="documentActions">
+          <button id="security" type="button" data-i18n="documentInfo"></button>
+        </nav>
+      </div>
+      <span id="document-expiry" role="status"></span>
+      <select id="language" aria-label="表示言語" data-i18n-aria="language">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+      </select>
+      <div id="theme-controls">
+        <button id="theme-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" data-i18n-aria="theme">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="theme-menu" role="menu" data-i18n-aria="theme" hidden>
+          <button role="menuitemradio" data-theme-choice="system" aria-checked="true"><span class="theme-check" aria-hidden="true">✓</span><span data-i18n="themeSystem"></span></button>
+          <button role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true">✓</span><span data-i18n="themeLight"></span></button>
+          <button role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true">✓</span><span data-i18n="themeDark"></span></button>
+        </div>
+      </div>
+      <button id="close" disabled data-i18n="close">閉じる</button>
+      <button id="open-file" class="button primary" data-i18n="open">PDFを開く</button>
+      <input id="file" type="file" multiple accept="application/pdf,.pdf" hidden />
+
+    </header>
+    <nav id="document-tabs" role="tablist" data-i18n-aria="documentTabs" aria-label="開いているPDF" hidden></nav>
+    <section id="load-progress" hidden aria-live="polite">
+      <label id="progress-label" for="progress-bar"></label>
+      <progress id="progress-bar" max="100"></progress>
+    </section>
+    <section id="welcome">
+      <div class="drop-card" id="dropzone">
+        <img class="welcome-logo" src="/static/logo.svg" width="72" height="72" alt="" />
+        <h1 data-i18n="appTitle">PDF Analyzer</h1>
+        <p data-i18n="uploadHelp">
+          ファイルを選択するか、この領域にドラッグ＆ドロップしてください。
+        </p>
+        <button id="select-file" class="button primary" data-i18n="selectFile">ファイルを選択</button>
+        <input id="welcome-file" type="file" multiple accept="application/pdf,.pdf" hidden />
+        <section class="sample-documents" aria-labelledby="samples-heading">
+          <h3 id="samples-heading" data-i18n="samplesTitle">サンプル文書</h3>
+          <div class="sample-buttons">
+            <button data-sample="intro" data-i18n="sampleIntro">シンプル文書</button>
+            <button data-sample="cjk" data-i18n="sampleCjk">CJK多言語文書</button>
+            <button data-sample="boxes" data-i18n="sampleBoxes">5つのページBox・回転</button>
+            <button data-sample="constitution" data-i18n="sampleConstitution">縦組和文文書 (pLaTeX)</button>
+            <button data-sample="gauche" data-i18n="sampleGauche">縦組・ルビ付き文書 (LuaTeX-ja)</button>
+            <button data-sample="pi" data-i18n="samplePi">数式・図形入り文書</button>
+            <button data-sample="sequences" data-i18n="sampleSequences">合字・絵文字シーケンス</button>
+            <button data-sample="underscore" data-i18n="sampleUnderscore">TeXのアンダースコア</button>
+            <button data-sample="tcolorbox" data-i18n="sampleTcolorbox">1ptとtcolorbox</button>
+          </div>
+        </section>
+        <p class="upload-notice">
+          <span data-i18n="uploadNotice">PDFはブラウザ内で解析し，サーバーには送信しません。</span>
+          <span data-i18n="pdfMemoryNotice">PDF本体や解析結果は、ブラウザを閉じるとメモリ上からも消えます。</span>
+          <span data-i18n="offlinePreparationNote">初回の準備後はネット接続なしで新しいPDFも解析できます。</span>
+        </p>
+      </div>
+      <div id="welcome-actions">
+        <button id="clear-reading-positions" data-i18n="clearReadingPositions">表示位置の記憶を削除</button>
+      </div>
+      <div class="distribution-links">
+        <a id="source-code" href="https://github.com/doratex/PDFAnalyzer" target="_blank" rel="noopener noreferrer" data-i18n-aria="sourceCode">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.01-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.73 10.73 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.12 2.98.72.78 1.15 1.78 1.15 3.01 0 4.33-2.63 5.29-5.14 5.57.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+          <span data-i18n="sourceCode">GitHub</span>
+        </a>
+        <a id="docker-hub" href="https://hub.docker.com/r/doratex/pdfanalyzer" target="_blank" rel="noopener noreferrer" data-i18n-aria="dockerHub">
+          <img src="/static/docker-mark-ocean-blue.svg" width="22" height="22" alt="" aria-hidden="true" />
+          <span data-i18n="dockerHub">Docker Hub</span>
+        </a>
+      </div>
+      <div id="welcome-licenses">
+        <a href="/licenses/" target="_blank" rel="noopener" data-i18n="thirdPartyNotices">第三者ライセンス</a>
+      </div>
+    </section>
+
+    <main id="workspace" hidden>
+      <aside id="tree-panel">
+        <div class="panel-heading">
+          <input id="mode" type="hidden" value="document" />
+          <div class="tree-navigation">
+            <button id="history-back" type="button" disabled data-i18n-aria="historyBack" data-i18n-title="historyBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button id="history-forward" type="button" disabled data-i18n-aria="historyForward" data-i18n-title="historyForward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+          <div id="mode-tabs" role="tablist" data-i18n-aria="viewMode">
+            <button id="tab-structure" role="tab" data-mode="structure" aria-controls="tree-content" aria-selected="true" tabindex="0" data-i18n="documentStructure"></button>
+            <button id="mode-fonts" role="tab" data-mode="fonts" aria-controls="tree-content" aria-selected="false" tabindex="-1" data-i18n="Font"></button>
+            <button id="mode-checks" role="tab" data-mode="checks" aria-controls="tree-content" aria-selected="false" tabindex="-1" data-i18n="printChecks"></button>
+          </div>
+        </div>
+        <div id="tree-content" role="tabpanel" aria-labelledby="mode-document">
+        <div class="tree-tools">
+          <fieldset id="structure-views">
+            <legend data-i18n="structureView"></legend>
+            <label><input type="radio" id="mode-document" name="structure-view" value="document" checked /><span data-i18n="rootView"></span></label>
+            <label><input type="radio" id="mode-pages" name="structure-view" value="pages" /><span data-i18n="pagesView"></span></label>
+            <label><input type="radio" id="mode-resources" name="structure-view" value="resources" /><span data-i18n="resource"></span></label>
+            <label><input type="radio" id="mode-objects" name="structure-view" value="objects" /><span data-i18n="objects"></span></label>
+            <label><input type="radio" id="mode-commands" name="structure-view" value="commands" /><span data-i18n="commands"></span></label>
+          </fieldset>
+          <div class="tree-actions" id="tree-primary-actions">
+            <button id="font-analysis" type="button" data-i18n="fontAnalysis" hidden></button>
+            <select id="scope" data-i18n-aria="scope"></select>
+            <label class="paint-filter"><input type="checkbox" id="paint-only" />
+              <span data-i18n="paintOnly">描画命令のみ</span></label>
+          </div>
+          <div class="tree-filters">
+          <div class="tree-search-row">
+            <select id="search-kind" data-i18n-aria="searchMethod">
+              <option value="text" data-i18n="searchLabel"></option>
+              <option value="object" data-i18n="objectJumpLabel"></option>
+              <option value="command" data-i18n="commandJumpLabel"></option>
+            </select>
+            <span class="search-input-wrap">
+              <input id="search" placeholder="命令・ストリームを検索" data-i18n-aria="searchLabel" />
+              <input id="object-ref" hidden data-i18n-placeholder="objectJumpExample" data-i18n-aria="objectRef" aria-describedby="object-jump-help" />
+              <button id="clear-object-focus" type="button" data-i18n-aria="clearSearch" hidden>×</button>
+            </span>
+            <button id="search-case" aria-describedby="search-case-tooltip" type="button" aria-pressed="false" data-i18n-aria="matchCase">A/a</button>
+            <span id="search-case-tooltip" role="tooltip" hidden></span>
+            <button id="jump-object" hidden data-i18n="jump"></button>
+            <span id="command-count"></span>
+            <span hidden id="object-jump-help" data-i18n="objectJumpHelp"></span>
+          </div>
+          </div>
+        </div>
+        <div class="tree-help"><span data-i18n="treeHelp"></span><button id="collapse" type="button" data-i18n="collapseAll"></button></div>
+        <div id="tree" role="tree" data-i18n-aria="commands"></div>
+        </div>
+      </aside>
+      <div id="tree-splitter" class="pane-splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="tree-panel" data-i18n-aria="resizeTree"></div>
+      <section id="preview-panel">
+        <div class="preview-toolbar">
+          <div>
+            <button id="first-page" data-i18n-aria="firstPage">⇤</button>
+            <button id="prev" data-i18n-aria="previousPage">←</button
+            ><select id="page" data-i18n-aria="page"></select
+            ><input id="page-number" type="number" min="1" step="1" inputmode="numeric" data-i18n-aria="pageNumber">
+            <button id="next" data-i18n-aria="nextPage">→</button>
+            <button id="last-page" data-i18n-aria="lastPage">⇥</button>
+          </div>
+          <span class="overlap-help" data-i18n="overlapHelp"></span>
+          <div>
+            <button id="pick" aria-pressed="true" data-i18n="pick">
+              要素を選択</button
+            ><select id="zoom" data-i18n-aria="zoom">
+              <option value="fit" selected data-i18n="fitPage">画面に合わせる</option>
+              <option value="0.75">75%</option>
+              <option value="1">100%</option>
+              <option value="1.5">150%</option>
+              <option value="2">200%</option>
+            </select>
+          </div>
+        </div>
+        <div id="zoom-limit" role="status" hidden></div>
+        <div id="selection-warning" role="status" hidden data-i18n="selectionUnavailable"></div>
+        <div id="preview-scroll">
+          <div id="paper" class="picking">
+            <canvas id="canvas"></canvas
+            ><svg id="box-overlay" aria-hidden="true"></svg><svg id="overlay" data-i18n-aria="selectedRegion"></svg>
+          </div>
+        </div>
+        <div id="render-summary">準備中</div>
+        <div id="overlap-picker" popover="auto" role="dialog" aria-labelledby="overlap-picker-title">
+          <div class="overlap-picker-heading"><strong id="overlap-picker-title" data-i18n="overlapList"></strong><button type="button" id="overlap-picker-close" data-i18n-aria="close">×</button></div>
+          <div id="overlap-picker-items"></div>
+        </div>
+      </section>
+      <div id="detail-splitter" class="pane-splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="detail-panel" data-i18n-aria="resizeInspector"></div>
+      <aside id="detail-panel">
+        <details id="page-boxes-panel">
+          <summary data-i18n="pageBoxes">ページボックス</summary>
+          <label class="box-toggle"><input id="box-lines" type="checkbox" checked /><span data-i18n="boxLines">枠を表示</span></label>
+          <label class="box-toggle"><input id="crop-only" type="checkbox" /><span data-i18n="cropOnly">CropBoxのみ表示</span></label>
+          <div id="page-box-values"></div>
+        </details>
+        <div class="panel-heading">
+          <b data-i18n="selectionDetails">選択の詳細</b
+          ><span id="selection-kind">—</span>
+        </div>
+        <div id="detail">
+          <p class="muted" data-i18n="selectionHelp">
+            命令にカーソルを合わせると対応する位置を表示します。クリックで選択を固定します。
+          </p>
+        </div>
+        <details id="notes">
+          <summary data-i18n="notes">検証結果と制限</summary>
+          <div id="verification"></div>
+          <ul id="limitations"></ul>
+        </details>
+      </aside>
+    </main>
+    <footer><span id="status" role="status">準備完了</span></footer>
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

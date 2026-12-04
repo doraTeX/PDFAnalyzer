@@ -1,0 +1,43 @@
+# OS・エディタの一時ファイル
+.DS_Store
+._*
+*.swp
+*.swo
+
+# 秘密情報・ローカル設定
+.env
+.env.*
+!.env.example
+!.env.*.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# JavaScript依存・ビルド生成物
+node_modules/
+dist/
+
+# Python環境・キャッシュ
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# テスト結果・一時作業データ
+test-results/
+playwright-report/
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+tmp/
+*.log
+
+# ビルド時に固定ハッシュで取得する配布資産
+vendor/
+
+.venv-tests/

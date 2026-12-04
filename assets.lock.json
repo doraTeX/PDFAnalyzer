@@ -1,0 +1,47 @@
+[
+  {
+    "path": "pyodide/pillow-11.3.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+    "url": "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pillow-11.3.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+    "sha256": "57d88e2ac283c21830b4ee920cb73fbbf5c46df62d967089fce5fec46548bd7b"
+  },
+  {
+    "path": "pyodide/six-1.17.0-py2.py3-none-any.whl",
+    "url": "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/six-1.17.0-py2.py3-none-any.whl",
+    "sha256": "bc830cfdc71a224b6d0e4337183a87ea53f21b6623deca5771ee3bc866fd8da2"
+  },
+  {
+    "path": "pyodide/pycparser-2.22-py3-none-any.whl",
+    "url": "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pycparser-2.22-py3-none-any.whl",
+    "sha256": "ff2b4f94c28776ee98150f67d1c3938f87f5dbaf1387826786f4d79ffb0eee96"
+  },
+  {
+    "path": "pyodide/cffi-1.17.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+    "url": "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/cffi-1.17.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+    "sha256": "2c93a856325b97d30e1f9dfced3d1e490f256309b89edb65c505b2b5d737eaf5"
+  },
+  {
+    "path": "pyodide/cryptography-46.0.3-cp313-abi3-pyemscripten_2025_0_wasm32.whl",
+    "url": "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/cryptography-46.0.3-cp313-abi3-pyemscripten_2025_0_wasm32.whl",
+    "sha256": "e3f2a232a68ac112d978e3103ab8db5a2a0f755358da8807cfaae04142f11893"
+  },
+  {
+    "path": "python-wheels/pypdf-6.20.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/71/f8/4cbd09988b4b158260b7e0df38bf16f19e998bf0e257a18661a8da04280e/pypdf-6.20.1-py3-none-any.whl",
+    "sha256": "aa5a55ddcffdc5e5ab291d5decb23f6383f4e56f8e3263dc39af41fff03885ad"
+  },
+  {
+    "path": "python-wheels/fonttools-4.66.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/f6/10/d45b74135d5d642cb3a4fb0a957c1613ef93de4c8548671dfc3a5bf38299/fonttools-4.66.1-py3-none-any.whl",
+    "sha256": "7234ae9e28db64273fbbfa72caebd0a97e3bdba6b05064114741b9539ef339d0"
+  },
+  {
+    "path": "python-wheels/pdfminer_six-20260107-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/20/8b/28c4eaec9d6b036a52cb44720408f26b1a143ca9bce76cc19e8f5de00ab4/pdfminer_six-20260107-py3-none-any.whl",
+    "sha256": "366585ba97e80dffa8f00cebe303d2f381884d8637af4ce422f1df3ef38111a9"
+  },
+  {
+    "path": "python-wheels/charset_normalizer-3.4.4-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/0a/4c/925909008ed5a988ccbb72dcc897407e5d6d3bd72410d69e051fc0c14647/charset_normalizer-3.4.4-py3-none-any.whl",
+    "sha256": "7a32c560861a02ff789ad905a2fe94e3f840803362c84fecf1851cb4cf3dc37f"
+  }
+]

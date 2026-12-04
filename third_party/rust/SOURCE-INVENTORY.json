@@ -1,0 +1,581 @@
+[
+  {
+    "name": "cryptography-cffi",
+    "version": "0.1.0",
+    "source": "cryptography 46.0.3 source / existing Apache/BSD notices"
+  },
+  {
+    "name": "cryptography-crypto",
+    "version": "0.1.0",
+    "source": "cryptography 46.0.3 source / existing Apache/BSD notices"
+  },
+  {
+    "name": "cryptography-keepalive",
+    "version": "0.1.0",
+    "source": "cryptography 46.0.3 source / existing Apache/BSD notices"
+  },
+  {
+    "name": "cryptography-key-parsing",
+    "version": "0.1.0",
+    "source": "cryptography 46.0.3 source / existing Apache/BSD notices"
+  },
+  {
+    "name": "cryptography-openssl",
+    "version": "0.1.0",
+    "source": "cryptography 46.0.3 source / existing Apache/BSD notices"
+  },
+  {
+    "name": "cryptography-x509",
+    "version": "0.1.0",
+    "source": "cryptography 46.0.3 source / existing Apache/BSD notices"
+  },
+  {
+    "name": "cryptography-x509-verification",
+    "version": "0.1.0",
+    "source": "cryptography 46.0.3 source / existing Apache/BSD notices"
+  },
+  {
+    "name": "asn1",
+    "version": "0.22.0",
+    "url": "https://static.crates.io/crates/asn1/asn1-0.22.0.crate",
+    "archive_sha256": "df42c2b01c5e1060b8281f67b4e5fb858260694916a667345a7305cd11e5dbfa",
+    "notices": [
+      {
+        "file": "third_party/rust/asn1-0.22.0/LICENSE",
+        "sha256": "c6deb2d156619439e147f8b62e1b3928598c8e3652ec8b56cc039490696b3985"
+      }
+    ]
+  },
+  {
+    "name": "asn1_derive",
+    "version": "0.22.0",
+    "url": "https://static.crates.io/crates/asn1_derive/asn1_derive-0.22.0.crate",
+    "archive_sha256": "cdccf849b54365e3693e9a90ad36e4482b79937e6373ac8e2cf229c985187b21",
+    "notices": [
+      {
+        "file": "third_party/rust/asn1_derive-0.22.0/LICENSE",
+        "sha256": "c6deb2d156619439e147f8b62e1b3928598c8e3652ec8b56cc039490696b3985"
+      }
+    ]
+  },
+  {
+    "name": "autocfg",
+    "version": "1.5.0",
+    "url": "https://static.crates.io/crates/autocfg/autocfg-1.5.0.crate",
+    "archive_sha256": "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8",
+    "notices": [
+      {
+        "file": "third_party/rust/autocfg-1.5.0/LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      },
+      {
+        "file": "third_party/rust/autocfg-1.5.0/LICENSE-MIT",
+        "sha256": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac"
+      }
+    ]
+  },
+  {
+    "name": "base64",
+    "version": "0.22.1",
+    "url": "https://static.crates.io/crates/base64/base64-0.22.1.crate",
+    "archive_sha256": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6",
+    "notices": [
+      {
+        "file": "third_party/rust/base64-0.22.1/LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      },
+      {
+        "file": "third_party/rust/base64-0.22.1/LICENSE-MIT",
+        "sha256": "0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7"
+      }
+    ]
+  },
+  {
+    "name": "bitflags",
+    "version": "2.9.4",
+    "url": "https://static.crates.io/crates/bitflags/bitflags-2.9.4.crate",
+    "archive_sha256": "2261d10cca569e4643e526d8dc2e62e433cc8aba21ab764233731f8d369bf394",
+    "notices": [
+      {
+        "file": "third_party/rust/bitflags-2.9.4/LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      },
+      {
+        "file": "third_party/rust/bitflags-2.9.4/LICENSE-MIT",
+        "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+      }
+    ]
+  },
+  {
+    "name": "cc",
+    "version": "1.2.37",
+    "url": "https://static.crates.io/crates/cc/cc-1.2.37.crate",
+    "archive_sha256": "65193589c6404eb80b450d618eaf9a2cafaaafd57ecce47370519ef674a7bd44",
+    "notices": [
+      {
+        "file": "third_party/rust/cc-1.2.37/LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      },
+      {
+        "file": "third_party/rust/cc-1.2.37/LICENSE-MIT",
+        "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+      }
+    ]
+  },
+  {
+    "name": "cfg-if",
+    "version": "1.0.3",
+    "url": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.3.crate",
+    "archive_sha256": "2fd1289c04a9ea8cb22300a459a72a385d7c73d3259e2ed7dcb2af674838cfa9",
+    "notices": [
+      {
+        "file": "third_party/rust/cfg-if-1.0.3/LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      },
+      {
+        "file": "third_party/rust/cfg-if-1.0.3/LICENSE-MIT",
+        "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+      }
+    ]
+  },
+  {
+    "name": "find-msvc-tools",
+    "version": "0.1.1",
+    "url": "https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.1.crate",
+    "archive_sha256": "7fd99930f64d146689264c637b5af2f0233a933bef0d8570e2526bf9e083192d",
+    "notices": [
+      {
+        "file": "third_party/rust/find-msvc-tools-0.1.1/LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      },
+      {
+        "file": "third_party/rust/find-msvc-tools-0.1.1/LICENSE-MIT",
+        "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+      }
+    ]
+  },
+  {
+    "name": "foreign-types-shared",
+    "version": "0.1.1",
+    "url": "https://static.crates.io/crates/foreign-types-shared/foreign-types-shared-0.1.1.crate",
+    "archive_sha256": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b",
+    "notices": [
+      {
+        "file": "third_party/rust/foreign-types-shared-0.1.1/LICENSE-APACHE",
+        "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+      },
+      {
+        "file": "third_party/rust/foreign-types-shared-0.1.1/LICENSE-MIT",
+        "sha256": "333ea3aaa3cadb819f4acd9f9153f9feee060a995ca8710f32bc5bd9a4b91734"
+      }
+    ]
+  },
+  {
+    "name": "foreign-types",
+    "version": "0.3.2",
+    "url": "https://static.crates.io/crates/foreign-types/foreign-types-0.3.2.crate",
+    "archive_sha256": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1",
+    "notices": [
+      {
+        "file": "third_party/rust/foreign-types-0.3.2/LICENSE-APACHE",
+        "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+      },
+      {
+        "file": "third_party/rust/foreign-types-0.3.2/LICENSE-MIT",
+        "sha256": "333ea3aaa3cadb819f4acd9f9153f9feee060a995ca8710f32bc5bd9a4b91734"
+      }
+    ]
+  },
+  {
+    "name": "heck",
+    "version": "0.5.0",
+    "url": "https://static.crates.io/crates/heck/heck-0.5.0.crate",
+    "archive_sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+    "notices": [
+      {
+        "file": "third_party/rust/heck-0.5.0/LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      },
+      {
+        "file": "third_party/rust/heck-0.5.0/LICENSE-MIT",
+        "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+      }
+    ]
+  },
+  {
+    "name": "indoc",
+    "version": "2.0.6",
+    "url": "https://static.crates.io/crates/indoc/indoc-2.0.6.crate",
+    "archive_sha256": "f4c7245a08504955605670dbf141fceab975f15ca21570696aebe9d2e71576bd",
+    "notices": [
+      {
+        "file": "third_party/rust/indoc-2.0.6/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "file": "third_party/rust/indoc-2.0.6/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      }
+    ]
+  },
+  {
+    "name": "itoa",
+    "version": "1.0.15",
+    "url": "https://static.crates.io/crates/itoa/itoa-1.0.15.crate",
+    "archive_sha256": "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c",
+    "notices": [
+      {
+        "file": "third_party/rust/itoa-1.0.15/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "file": "third_party/rust/itoa-1.0.15/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      }
+    ]
+  },
+  {
+    "name": "libc",
+    "version": "0.2.175",
+    "url": "https://static.crates.io/crates/libc/libc-0.2.175.crate",
+    "archive_sha256": "6a82ae493e598baaea5209805c49bbf2ea7de956d50d7da0da1164f9c6d28543",
+    "notices": [
+      {
+        "file": "third_party/rust/libc-0.2.175/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "file": "third_party/rust/libc-0.2.175/LICENSE-MIT",
+        "sha256": "a8d47ff51ca256f56a8932dba07660672dbfe3004257ca8de708aac1415937a1"
+      }
+    ]
+  },
+  {
+    "name": "memoffset",
+    "version": "0.9.1",
+    "url": "https://static.crates.io/crates/memoffset/memoffset-0.9.1.crate",
+    "archive_sha256": "488016bfae457b036d996092f6cb448677611ce4449e970ceaf42695203f218a",
+    "notices": [
+      {
+        "file": "third_party/rust/memoffset-0.9.1/LICENSE",
+        "sha256": "3234ac55816264ee7b6c7ee27efd61cf0a1fe775806870e3d9b4c41ea73c5cb1"
+      }
+    ]
+  },
+  {
+    "name": "once_cell",
+    "version": "1.21.3",
+    "url": "https://static.crates.io/crates/once_cell/once_cell-1.21.3.crate",
+    "archive_sha256": "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d",
+    "notices": [
+      {
+        "file": "third_party/rust/once_cell-1.21.3/LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      },
+      {
+        "file": "third_party/rust/once_cell-1.21.3/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      }
+    ]
+  },
+  {
+    "name": "openssl-macros",
+    "version": "0.1.1",
+    "url": "https://static.crates.io/crates/openssl-macros/openssl-macros-0.1.1.crate",
+    "archive_sha256": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c",
+    "notices": [
+      {
+        "file": "third_party/rust/openssl-macros-0.1.1/LICENSE-APACHE",
+        "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+      },
+      {
+        "file": "third_party/rust/openssl-macros-0.1.1/LICENSE-MIT",
+        "sha256": "ea5ab440900ab271811d5c2dc02a9de6e03a6956ac5727e85c11d76df5883d30"
+      }
+    ]
+  },
+  {
+    "name": "openssl-sys",
+    "version": "0.9.110",
+    "url": "https://static.crates.io/crates/openssl-sys/openssl-sys-0.9.110.crate",
+    "archive_sha256": "0a9f0075ba3c21b09f8e8b2026584b1d18d49388648f2fbbf3c97ea8deced8e2",
+    "notices": [
+      {
+        "file": "third_party/rust/openssl-sys-0.9.110/LICENSE-MIT",
+        "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+      }
+    ]
+  },
+  {
+    "name": "openssl",
+    "version": "0.10.74",
+    "url": "https://static.crates.io/crates/openssl/openssl-0.10.74.crate",
+    "archive_sha256": "24ad14dd45412269e1a30f52ad8f0664f0f4f4a89ee8fe28c3b3527021ebb654",
+    "notices": [
+      {
+        "file": "third_party/rust/openssl-0.10.74/LICENSE",
+        "sha256": "f3d4287b4a21c5176fea2f9bd4ae800696004e2fb8e05cbc818be513f188a941"
+      },
+      {
+        "file": "third_party/rust/openssl-0.10.74/LICENSE-APACHE",
+        "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+      }
+    ]
+  },
+  {
+    "name": "pem",
+    "version": "3.0.5",
+    "url": "https://static.crates.io/crates/pem/pem-3.0.5.crate",
+    "archive_sha256": "38af38e8470ac9dee3ce1bae1af9c1671fffc44ddfd8bd1d0a3445bf349a8ef3",
+    "notices": [
+      {
+        "file": "third_party/rust/pem-3.0.5/LICENSE.md",
+        "sha256": "b7c76ff4466a3aeb6a7d903e81b651335e97d64ecb857e2ee9812a36c6fd1acf"
+      }
+    ]
+  },
+  {
+    "name": "pkg-config",
+    "version": "0.3.32",
+    "url": "https://static.crates.io/crates/pkg-config/pkg-config-0.3.32.crate",
+    "archive_sha256": "7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c",
+    "notices": [
+      {
+        "file": "third_party/rust/pkg-config-0.3.32/LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      },
+      {
+        "file": "third_party/rust/pkg-config-0.3.32/LICENSE-MIT",
+        "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+      }
+    ]
+  },
+  {
+    "name": "proc-macro2",
+    "version": "1.0.101",
+    "url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.101.crate",
+    "archive_sha256": "89ae43fd86e4158d6db51ad8e2b80f313af9cc74f5c0e03ccb87de09998732de",
+    "notices": [
+      {
+        "file": "third_party/rust/proc-macro2-1.0.101/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "file": "third_party/rust/proc-macro2-1.0.101/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      }
+    ]
+  },
+  {
+    "name": "pyo3-build-config",
+    "version": "0.26.0",
+    "url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.26.0.crate",
+    "archive_sha256": "4fc6ddaf24947d12a9aa31ac65431fb1b851b8f4365426e182901eabfb87df5f",
+    "notices": [
+      {
+        "file": "third_party/rust/pyo3-build-config-0.26.0/LICENSE-APACHE",
+        "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+      },
+      {
+        "file": "third_party/rust/pyo3-build-config-0.26.0/LICENSE-MIT",
+        "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+      }
+    ]
+  },
+  {
+    "name": "pyo3-ffi",
+    "version": "0.26.0",
+    "url": "https://static.crates.io/crates/pyo3-ffi/pyo3-ffi-0.26.0.crate",
+    "archive_sha256": "025474d3928738efb38ac36d4744a74a400c901c7596199e20e45d98eb194105",
+    "notices": [
+      {
+        "file": "third_party/rust/pyo3-ffi-0.26.0/LICENSE-APACHE",
+        "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+      },
+      {
+        "file": "third_party/rust/pyo3-ffi-0.26.0/LICENSE-MIT",
+        "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+      }
+    ]
+  },
+  {
+    "name": "pyo3-macros-backend",
+    "version": "0.26.0",
+    "url": "https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.26.0.crate",
+    "archive_sha256": "100246c0ecf400b475341b8455a9213344569af29a3c841d29270e53102e0fcf",
+    "notices": [
+      {
+        "file": "third_party/rust/pyo3-macros-backend-0.26.0/LICENSE-APACHE",
+        "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+      },
+      {
+        "file": "third_party/rust/pyo3-macros-backend-0.26.0/LICENSE-MIT",
+        "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+      }
+    ]
+  },
+  {
+    "name": "pyo3-macros",
+    "version": "0.26.0",
+    "url": "https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.26.0.crate",
+    "archive_sha256": "2e64eb489f22fe1c95911b77c44cc41e7c19f3082fc81cce90f657cdc42ffded",
+    "notices": [
+      {
+        "file": "third_party/rust/pyo3-macros-0.26.0/LICENSE-APACHE",
+        "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+      },
+      {
+        "file": "third_party/rust/pyo3-macros-0.26.0/LICENSE-MIT",
+        "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+      }
+    ]
+  },
+  {
+    "name": "pyo3",
+    "version": "0.26.0",
+    "url": "https://static.crates.io/crates/pyo3/pyo3-0.26.0.crate",
+    "archive_sha256": "7ba0117f4212101ee6544044dae45abe1083d30ce7b29c4b5cbdfa2354e07383",
+    "notices": [
+      {
+        "file": "third_party/rust/pyo3-0.26.0/LICENSE-APACHE",
+        "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+      },
+      {
+        "file": "third_party/rust/pyo3-0.26.0/LICENSE-MIT",
+        "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+      },
+      {
+        "file": "third_party/rust/pyo3-0.26.0/pyo3-runtime/LICENSE-APACHE",
+        "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+      },
+      {
+        "file": "third_party/rust/pyo3-0.26.0/pyo3-runtime/LICENSE-MIT",
+        "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+      }
+    ]
+  },
+  {
+    "name": "quote",
+    "version": "1.0.40",
+    "url": "https://static.crates.io/crates/quote/quote-1.0.40.crate",
+    "archive_sha256": "1885c039570dc00dcb4ff087a89e185fd56bae234ddc7f056a945bf36467248d",
+    "notices": [
+      {
+        "file": "third_party/rust/quote-1.0.40/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "file": "third_party/rust/quote-1.0.40/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      }
+    ]
+  },
+  {
+    "name": "self_cell",
+    "version": "1.2.0",
+    "url": "https://static.crates.io/crates/self_cell/self_cell-1.2.0.crate",
+    "archive_sha256": "0f7d95a54511e0c7be3f51e8867aa8cf35148d7b9445d44de2f943e2b206e749",
+    "notices": [
+      {
+        "file": "third_party/rust/self_cell-1.2.0/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ]
+  },
+  {
+    "name": "shlex",
+    "version": "1.3.0",
+    "url": "https://static.crates.io/crates/shlex/shlex-1.3.0.crate",
+    "archive_sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64",
+    "notices": [
+      {
+        "file": "third_party/rust/shlex-1.3.0/LICENSE-APACHE",
+        "sha256": "553fffcd9b1cb158bc3e9edc35da85ca5c3b3d7d2e61c883ebcfa8a65814b583"
+      },
+      {
+        "file": "third_party/rust/shlex-1.3.0/LICENSE-MIT",
+        "sha256": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1"
+      }
+    ]
+  },
+  {
+    "name": "syn",
+    "version": "2.0.106",
+    "url": "https://static.crates.io/crates/syn/syn-2.0.106.crate",
+    "archive_sha256": "ede7c438028d4436d71104916910f5bb611972c5cfd7f89b8300a8186e6fada6",
+    "notices": [
+      {
+        "file": "third_party/rust/syn-2.0.106/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "file": "third_party/rust/syn-2.0.106/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      }
+    ]
+  },
+  {
+    "name": "target-lexicon",
+    "version": "0.13.3",
+    "url": "https://static.crates.io/crates/target-lexicon/target-lexicon-0.13.3.crate",
+    "archive_sha256": "df7f62577c25e07834649fc3b39fafdc597c0a3527dc1c60129201ccfcbaa50c",
+    "notices": [
+      {
+        "file": "third_party/rust/target-lexicon-0.13.3/LICENSE",
+        "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+      }
+    ]
+  },
+  {
+    "name": "unicode-ident",
+    "version": "1.0.19",
+    "url": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.19.crate",
+    "archive_sha256": "f63a545481291138910575129486daeaf8ac54aee4387fe7906919f7830c7d9d",
+    "notices": [
+      {
+        "file": "third_party/rust/unicode-ident-1.0.19/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "file": "third_party/rust/unicode-ident-1.0.19/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      },
+      {
+        "file": "third_party/rust/unicode-ident-1.0.19/LICENSE-UNICODE",
+        "sha256": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
+      }
+    ]
+  },
+  {
+    "name": "unindent",
+    "version": "0.2.4",
+    "url": "https://static.crates.io/crates/unindent/unindent-0.2.4.crate",
+    "archive_sha256": "7264e107f553ccae879d21fbea1d6724ac785e8c3bfc762137959b5802826ef3",
+    "notices": [
+      {
+        "file": "third_party/rust/unindent-0.2.4/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "file": "third_party/rust/unindent-0.2.4/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      }
+    ]
+  },
+  {
+    "name": "vcpkg",
+    "version": "0.2.15",
+    "url": "https://static.crates.io/crates/vcpkg/vcpkg-0.2.15.crate",
+    "archive_sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+    "notices": [
+      {
+        "file": "third_party/rust/vcpkg-0.2.15/LICENSE-APACHE",
+        "sha256": "60c93a31f490375aadf64098b75f10715010379541021e00261045d7800611d3"
+      },
+      {
+        "file": "third_party/rust/vcpkg-0.2.15/LICENSE-MIT",
+        "sha256": "016d20f335060a70e79d9fcf8dfaa6201114d65d592211f4bdfb8ae9ca2bc1dc"
+      }
+    ]
+  }
+]
