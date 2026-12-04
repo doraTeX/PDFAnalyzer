@@ -1,7 +1,7 @@
-# PDF Analyzer — ブラウザ版
+# PDF Analyzer
 
-PDFstructureの解析・閲覧機能をPyodideとqpdf WASMでブラウザ内で提供するアプリです。
-PDFのアップロードAPIは存在せず、利用者PDFはWorkerのメモリ内で処理します。
+PDFの内部構造、描画命令、埋め込みフォントやグリフを調べるWebアプリです。
+公開サイトでもDockerでセルフホストする場合でも、PDFはブラウザ内で解析し、サーバーには送信しません。
 
 ```sh
 npm ci
