@@ -1,6 +1,6 @@
 # ビルド
 
-Node.js 24以降、Python 3（標準ライブラリのみ）。macOSでは既定のTetsuPythonを使う。その他の環境は`PYTHON=python3 npm run build`。
+Node.js 24以降とPython 3（標準ライブラリのみ）を使います。ビルドは既定で `python3` を呼び出します。別のPythonを使う場合は環境変数 `PYTHON` に実行ファイルのパスを指定します。
 
 1. `npm ci`
 2. `npm run build`

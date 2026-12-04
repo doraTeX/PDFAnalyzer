@@ -4,6 +4,7 @@
 
 ```sh
 npm ci
+npx playwright install chromium
 npm run build
 npm run preview
 ```

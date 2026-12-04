@@ -1,5 +1,6 @@
 // 静的配布物を生成。実行時の外部CDN取得は行わない。
 import {cp,mkdir,readFile,writeFile,readdir,stat,rm} from 'node:fs/promises';import {execFileSync} from 'node:child_process';import {createHash} from 'node:crypto';
+const python = process.env.PYTHON || 'python3';
 let tracked;
 if (process.env.CORE_FILE_MANIFEST) {
   // Dockerでは.gitを送らず、リポジトリ管理された配布対象一覧を使用する。
@@ -20,14 +21,14 @@ await cp('browser','dist/browser',copyOptions);await mkdir('dist/pyodide',{recur
 await cp('vendor','dist',copyOptions);await cp('node_modules/@neslinesli93/qpdf-wasm/dist','dist/qpdf',copyOptions);
 await mkdir('dist/vendor/pdfjs/build',{recursive:true});
 for(const name of ['pdf.mjs','pdf.worker.mjs'])await cp('node_modules/pdfjs-dist/build/'+name,'dist/vendor/pdfjs/build/'+name);
-execFileSync(process.env.PYTHON||process.env.HOME+'/Library/Frameworks/TetsuPython.framework/Versions/Current/bin/python3',['scripts/patch_pdfjs.py','dist/vendor/pdfjs/build/pdf.worker.mjs']);
+execFileSync(python,['scripts/patch_pdfjs.py','dist/vendor/pdfjs/build/pdf.worker.mjs']);
 await cp('app/samples','dist/samples',copyOptions);
 const files=[];
 async function walk(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const p=dir+'/'+entry.name;if(entry.isDirectory()){if(entry.name!=='__pycache__')await walk(p);}else if(allowed(p))files.push(p);}}
 await walk('app');
 // ソースと文字対応表を一括取得し、文書由来の資産URLを生じさせない。
 const core=files.filter(p=>tracked.has(p)&&!p.startsWith('app/static/')&&!p.startsWith('app/samples/'));
-execFileSync(process.env.PYTHON||process.env.HOME+'/Library/Frameworks/TetsuPython.framework/Versions/Current/bin/python3',['-c','import sys,zipfile; z=zipfile.ZipFile("dist/core.zip","w",zipfile.ZIP_DEFLATED); [z.writestr(zipfile.ZipInfo(p,(2026,1,1,0,0,0)),open(p,"rb").read(),compress_type=zipfile.ZIP_DEFLATED) for p in sorted(sys.argv[1:])]',...core]);
+execFileSync(python,['-c','import sys,zipfile; z=zipfile.ZipFile("dist/core.zip","w",zipfile.ZIP_DEFLATED); [z.writestr(zipfile.ZipInfo(p,(2026,1,1,0,0,0)),open(p,"rb").read(),compress_type=zipfile.ZIP_DEFLATED) for p in sorted(sys.argv[1:])]',...core]);
 const wheels=JSON.parse(await readFile('assets.lock.json','utf8')).filter(x=>x.path.startsWith('python-wheels/')).map(x=>'/'+x.path);
 await writeFile('dist/wheels.json',JSON.stringify(wheels));
 const html=(await readFile('dist/index.html','utf8')).replace('</head>','<link rel="manifest" href="/manifest.webmanifest"></head>');await writeFile('dist/index.html',html);
@@ -38,7 +39,7 @@ const iccData={wasm:(await readFile('node_modules/pdfjs-dist/wasm/qcms_bg.wasm')
 await writeFile('dist/icc-data.json',JSON.stringify(iccData));
 await writeFile('dist/.assetsignore','.DS_Store\n**/.DS_Store\n**/._*\n**/Thumbs.db\n');
 
-execFileSync(process.env.PYTHON||process.env.HOME+'/Library/Frameworks/TetsuPython.framework/Versions/Current/bin/python3',['scripts/licenses.py']);
+execFileSync(python,['scripts/licenses.py']);
 const all=[];async function scan(dir){for(const e of (await readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name,'en'))){const p=dir+'/'+e.name;if(e.name==='.assetsignore')continue;if(!allowed(p))throw Error('Forbidden build asset: '+p);if(e.isDirectory())await scan(p);else{const b=await readFile(p);all.push({url:p.slice(4),size:b.length,sha256:createHash('sha256').update(b).digest('hex')});}}}await scan('dist');
 const swTemplate=await readFile('browser/sw-template.js','utf8');
 const version=createHash('sha256').update(swTemplate).update(JSON.stringify(all)).digest('hex').slice(0,20);
