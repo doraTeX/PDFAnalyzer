@@ -1,0 +1,54 @@
+# PDF Analyzer
+
+[English](README.md)
+
+PDFの内部構造、描画命令、埋め込みフォントやグリフを調べるWebアプリです。
+公開サイトでもDockerでセルフホストする場合でも、PDFはブラウザ内で解析し、サーバーには送信しません。
+
+[機能紹介・導入ガイド](https://pdfanalyzer-info.doratex.jp/)
+
+## 使い方
+
+1. [公開サイト](https://pdfanalyzer.doratex.jp/)を開く。
+2. Docker Hubから `doratex/pdfanalyzer` を取得してセルフホストする。
+3. [ソースからDockerイメージをビルド](docker/README.md)してセルフホストする。
+
+### Docker Hubから取得して起動する
+
+Dockerを起動し、次を実行します。配布イメージは `linux/amd64` と `linux/arm64` に対応します。
+
+```sh
+docker pull doratex/pdfanalyzer:latest
+docker run -d --name pdfanalyzer -p 127.0.0.1:8080:8000 doratex/pdfanalyzer:latest
+```
+
+ブラウザで [http://localhost:8080/](http://localhost:8080/) を開きます。停止は `docker stop pdfanalyzer`、再開は `docker start pdfanalyzer` です。
+
+[Dockerの詳しい手順（更新・Compose・権限を絞った起動）](docker/README.md)
+
+## ローカル開発
+
+```sh
+npm ci
+npm run build
+npm run preview
+# http://localhost:8011/
+```
+
+Node.js 24以降とビルド用Python 3が必要です。`PYTHON`でPythonのパスを指定できます。
+配布資産はビルド時に取得・ハッシュ検証し、実行時に外部CDN/PyPIへアクセスしません。
+
+開発者向けには [仕様](docs/specification.md)、[テストと検証方法](docs/browser-testing.md)、[配布手順](docs/browser-deployment.md) を参照してください。
+
+## ライセンス
+
+自作のコード・ドキュメントは [MIT License](LICENSE)（Copyright (c) 2026 Yusuke Terada）です。
+第三者のコード、WASM、データ、フォント、商標はMITへの変更対象ではありません。
+[適用範囲と第三者通知](third_party/README.md)、[依存ライセンスの確認状況](docs/licenses.md) を参照してください。
+ビルド時に原文通知を `dist/licenses/` へ同梱します。
+
+## リリース前の全件テスト
+
+`npm run build` 後、別ターミナルで `npm run preview` を起動し、`./scripts/test-release.sh` を実行する。Python単体テストとPlaywright全件が成功することをデプロイ条件とする。配信先を変える場合は `BASE_URL=http://localhost:PORT ./scripts/test-release.sh`。
+
+Python単体テストだけは `./scripts/test-python.sh`。Python 3.13とvenvを使い、`assets.lock.json`で固定しビルド時に検証した`vendor/python-wheels/*.whl`（pypdf 6.20.1等）を専用の`.venv-tests`へ導入する。ブラウザ用ネイティブwheelはホストへ導入しない。`PYTHON`と`TEST_VENV`で実行Python・venvの場所を指定できる。

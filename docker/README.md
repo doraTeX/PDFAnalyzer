@@ -11,10 +11,7 @@ Dockerを起動し、配布イメージを取得してからコンテナを起�
 
 ```sh
 docker pull doratex/pdfanalyzer:latest
-docker run -d --name pdfanalyzer -p 127.0.0.1:8080:8000 \
-  --read-only --cap-drop ALL --security-opt no-new-privileges \
-  --tmpfs /tmp:rw,noexec,nosuid,size=16m,uid=101,gid=101 \
-  doratex/pdfanalyzer:latest
+docker run -d --name pdfanalyzer -p 127.0.0.1:8080:8000 doratex/pdfanalyzer:latest
 ```
 
 http://localhost:8080/ を開きます。終了は `docker stop pdfanalyzer`。
@@ -36,10 +33,7 @@ PDFANALYZER_IMAGE=doratex/pdfanalyzer:latest docker compose -f docker/compose.ya
 
 ```sh
 docker build -f docker/Dockerfile -t pdfanalyzer:local .
-docker run -d --name pdfanalyzer -p 127.0.0.1:8080:8000 \
-  --read-only --cap-drop ALL --security-opt no-new-privileges \
-  --tmpfs /tmp:rw,noexec,nosuid,size=16m,uid=101,gid=101 \
-  pdfanalyzer:local
+docker run -d --name pdfanalyzer -p 127.0.0.1:8080:8000 pdfanalyzer:local
 ```
 
 http://localhost:8080/ を開きます。
@@ -55,6 +49,19 @@ docker compose -f docker/compose.yaml down
 Composeはローカルの `pdfanalyzer:local` を使います。別イメージは `PDFANALYZER_IMAGE`、
 ポートは `PDFANALYZER_PORT`（既定8080）で指定できます。後続操作にも同じ値を指定してください。
 取得済みイメージを使う設定のため、自動pullはしません。
+
+## コンテナの権限を絞って起動する
+
+ルートファイルシステムを読み取り専用にし、Linuxの追加権限を外す場合は、通常の `docker run` に代えて次を実行します。Nginxの一時ファイルは `/tmp` のメモリ領域に書き込みます。
+
+```sh
+docker run -d --name pdfanalyzer -p 127.0.0.1:8080:8000 \
+  --read-only --cap-drop ALL --security-opt no-new-privileges \
+  --tmpfs /tmp:rw,noexec,nosuid,size=16m,uid=101,gid=101 \
+  doratex/pdfanalyzer:latest
+```
+
+自分でビルドしたイメージを使う場合は末尾のイメージ名を `pdfanalyzer:local` に置き換えます。同梱のComposeにも読み取り専用と権限制限の設定が含まれます。
 
 ## 複数CPU向けのビルド
 

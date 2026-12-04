@@ -1,51 +1,62 @@
 # PDF Analyzer
 
-PDFの内部構造、描画命令、埋め込みフォントやグリフを調べるWebアプリです。
-公開サイトでもDockerでセルフホストする場合でも、PDFはブラウザ内で解析し、サーバーには送信しません。
+[日本語](README.ja.md)
+
+PDF Analyzer is a web app for inspecting a PDF's internal structure, drawing commands, embedded fonts, and glyphs. Whether you use the public site or host it with Docker, the app analyzes PDFs in your browser and keeps them on your device.
+
+[Features and setup](https://pdfanalyzer-info.doratex.jp/)
+
+## Getting started
+
+1. [Open the public app](https://pdfanalyzer.doratex.jp/). Select **Prepare for offline use** to make the app available offline.
+2. [Download the Docker image](#run-the-docker-image) and host the app locally.
+3. [Build the Docker image from source](#build-the-docker-image).
+
+### Run the Docker image
+
+The image supports `linux/amd64` and `linux/arm64`.
+
+```sh
+docker pull doratex/pdfanalyzer:latest
+docker run -d --name pdfanalyzer -p 127.0.0.1:8080:8000 doratex/pdfanalyzer:latest
+```
+
+Open [http://localhost:8080/](http://localhost:8080/) in your browser. Use `docker stop pdfanalyzer` to stop the container and `docker start pdfanalyzer` to start it again.
+
+### Build the Docker image
+
+Run these commands from the source directory.
+
+```sh
+docker build -f docker/Dockerfile -t pdfanalyzer:local .
+docker run -d --name pdfanalyzer -p 127.0.0.1:8080:8000 pdfanalyzer:local
+```
+
+Open [http://localhost:8080/](http://localhost:8080/). See the [Docker guide (Japanese)](docker/README.md) for Compose, updates, and running with reduced privileges.
+
+## Local development
+
+Use Node.js 24 or later and Python 3. Set `PYTHON` to select a Python executable. The build downloads and verifies dependencies. The running app uses its bundled assets.
 
 ```sh
 npm ci
 npm run build
 npm run preview
-# http://localhost:8011/
 ```
 
-Node.js 24以降とビルド用Python 3が必要です。`PYTHON`でPythonのパスを指定できます。
-配布資産はビルド時に取得・ハッシュ検証し、実行時に外部CDN/PyPIへアクセスしません。
+Open [http://localhost:8011/](http://localhost:8011/). The developer documentation covers the [specification](docs/specification.md), [testing](docs/browser-testing.md), and [deployment](docs/browser-deployment.md) in Japanese.
 
-開発者向けには [仕様](docs/specification.md)、[テストと検証方法](docs/browser-testing.md)、[配布手順](docs/browser-deployment.md) を参照してください。
+### Tests
 
-## 使い方
-
-1. [公開サイト](https://pdfanalyzer.doratex.jp/)を開く。
-2. Docker Hubから `doratex/pdfanalyzer` を取得してセルフホストする。
-3. [ソースからDockerイメージをビルド](docker/README.md)してセルフホストする。
-
-### Docker Hubから取得して起動する
-
-Dockerを起動し、次を実行します。配布イメージは `linux/amd64` と `linux/arm64` に対応します。
+After building the app, install Playwright's Chromium browser and start the preview server. Run the release checks in a separate terminal.
 
 ```sh
-docker pull doratex/pdfanalyzer:latest
-docker run -d --name pdfanalyzer -p 127.0.0.1:8080:8000 \
-  --read-only --cap-drop ALL --security-opt no-new-privileges \
-  --tmpfs /tmp:rw,noexec,nosuid,size=16m,uid=101,gid=101 \
-  doratex/pdfanalyzer:latest
+npx playwright install chromium
+./scripts/test-release.sh
 ```
 
-ブラウザで [http://localhost:8080/](http://localhost:8080/) を開きます。停止は `docker stop pdfanalyzer`、再開は `docker start pdfanalyzer` です。
+The release checks run the Python unit tests and the Playwright suite. Use `BASE_URL` to point the browser tests at a different preview server. For Python tests alone, use `./scripts/test-python.sh` with Python 3.13 and `venv`. The script installs the pinned pure-Python wheels into `.venv-tests`. Set `PYTHON` and `TEST_VENV` to select the interpreter and environment.
 
-[更新・バージョンの固定・Composeでの起動](docker/README.md)
+## License
 
-## ライセンス
-
-自作のコード・ドキュメントは [MIT License](LICENSE)（Copyright (c) 2026 Yusuke Terada）です。
-第三者のコード、WASM、データ、フォント、商標はMITへの変更対象ではありません。
-[適用範囲と第三者通知](third_party/README.md)、[依存ライセンスの確認状況](docs/licenses.md) を参照してください。
-ビルド時に原文通知を `dist/licenses/` へ同梱します。
-
-## リリース前の全件テスト
-
-`npm run build` 後、別ターミナルで `npm run preview` を起動し、`./scripts/test-release.sh` を実行する。Python単体テストとPlaywright全件が成功することをデプロイ条件とする。配信先を変える場合は `BASE_URL=http://localhost:PORT ./scripts/test-release.sh`。
-
-Python単体テストだけは `./scripts/test-python.sh`。Python 3.13とvenvを使い、`assets.lock.json`で固定しビルド時に検証した`vendor/python-wheels/*.whl`（pypdf 6.20.1等）を専用の`.venv-tests`へ導入する。ブラウザ用ネイティブwheelはホストへ導入しない。`PYTHON`と`TEST_VENV`で実行Python・venvの場所を指定できる。
+The project's code and documentation are available under the [MIT License](LICENSE). Copyright (c) 2026 Yusuke Terada. See the [third-party notices](third_party/README.md) and [dependency licenses](docs/licenses.md) for the terms that apply to bundled software and assets. Builds include the notices in `dist/licenses/`.
