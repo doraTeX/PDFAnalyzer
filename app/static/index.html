@@ -71,10 +71,11 @@
           <span data-i18n="pdfMemoryNotice">PDF本体や解析結果は、ブラウザを閉じるとメモリ上からも消えます。</span>
           <span data-i18n="offlinePreparationNote">初回の準備後はネット接続なしで新しいPDFも解析できます。</span>
         </p>
+        <div class="reading-position-actions">
+          <button id="clear-reading-positions" data-i18n="clearReadingPositions">表示位置の記憶を削除</button>
+        </div>
       </div>
-      <div id="welcome-actions">
-        <button id="clear-reading-positions" data-i18n="clearReadingPositions">表示位置の記憶を削除</button>
-      </div>
+      <div id="welcome-actions" role="group" aria-label="オフライン利用" data-i18n-aria="offlineTools"></div>
       <div class="distribution-links">
         <a id="info-page" href="https://pdfanalyzer-info.doratex.jp/" target="_blank" rel="noopener noreferrer"><span data-i18n="infoPage">機能紹介</span><span aria-hidden="true">↗</span></a>
         <a id="source-code" href="https://github.com/doratex/PDFAnalyzer" target="_blank" rel="noopener noreferrer" data-i18n-aria="sourceCode">
