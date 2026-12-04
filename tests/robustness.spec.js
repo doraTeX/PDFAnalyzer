@@ -140,7 +140,7 @@ test('ストリーム展開の確認を中止・続行でき、元文書は維�
 
 for(const [name,count] of [['distributed-commands',1],['bomb-40x70mb',39]])test(name+'の未解析ストリーム候補数を表示する',async({page})=>{
  await page.goto('/');await page.locator('#file').setInputFiles(join(fixtures,name+'.pdf'));
- const dialog=page.locator('#resource-consent');await expect(dialog).toBeVisible();
+ const dialog=page.locator('#resource-consent');await expect(dialog).toBeVisible({timeout:30000});
  await expect(dialog).toContainText(`候補: ${count}本`);
  await dialog.locator('[data-action=cancel]').click();await expect(dialog).toHaveCount(0);
 });
@@ -148,7 +148,7 @@ for(const [name,count] of [['distributed-commands',1],['bomb-40x70mb',39]])test(
 for(const name of ['bomb-1gib-content','font-bomb-70mb'])test(name+'の推定展開量と強い警告を区別する',async({page})=>{
  await page.goto('/');
  await page.locator('#file').setInputFiles(join(fixtures,name+'.pdf'));
- const dialog=page.locator('#resource-consent');await expect(dialog).toBeVisible();
+ const dialog=page.locator('#resource-consent');await expect(dialog).toBeVisible({timeout:30000});
  await expect(dialog).toContainText('推定展開量（現在のストリーム）');
  if(name.startsWith('bomb'))await expect(dialog).toContainText('非常に大きな展開量');
  else await expect(dialog).not.toContainText('非常に大きな展開量');

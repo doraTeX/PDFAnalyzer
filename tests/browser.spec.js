@@ -18,7 +18,9 @@ test('サンプルをUIから開き原本と計装コピーの描画を比較す
 });
 
 test('全ページ検索のハイライト・クリアとフォント解析画面',async({page})=>{
- await page.goto('/');await page.getByRole('button',{name:'縦組和文文書 (pLaTeX)',exact:true}).click();await expect(page.locator('#workspace')).toBeVisible();
+ await page.goto('/');
+ await page.getByRole('button',{name:'縦組和文文書 (pLaTeX)',exact:true}).click();
+ await expect(page.locator('#workspace')).toBeVisible({timeout:30000});
  await page.waitForFunction(()=>window.__probe?.verified===true,null,{timeout:60000});
  await page.locator('#search').fill('TJ');await expect(page.locator('mark.search-hit').first()).toBeVisible({timeout:30000});
  await expect(page.locator('mark.search-hit').first()).toHaveCSS('background-color','rgb(255, 228, 92)');

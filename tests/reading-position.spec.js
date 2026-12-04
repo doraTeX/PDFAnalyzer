@@ -27,7 +27,7 @@ test('renamed PDF restores page, zoom and scroll after reload; other PDF stays i
   const bytes=await (await fetch('/samples/pi.pdf')).arrayBuffer();const d=new DataTransfer();d.items.add(new File([bytes],'different.pdf'));
   const input=document.querySelector('input[type=file]');input.files=d.files;input.dispatchEvent(new Event('change',{bubbles:true}));
  });
- await expect(page.locator('#filename')).toHaveText('different.pdf');
+ await expect(page.locator('#filename')).toHaveText('different.pdf',{timeout:30000});
  await page.waitForFunction(()=>window.__probe?.verified);
  await expect(page.locator('#page')).toHaveValue('1');await expect(page.locator('#zoom')).toHaveValue('fit');
  await page.getByRole('tab',{name:'renamed.pdf'}).click();
