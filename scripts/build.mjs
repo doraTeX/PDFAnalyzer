@@ -1,6 +1,10 @@
 // 静的配布物を生成。実行時の外部CDN取得は行わない。
 import {cp,mkdir,readFile,writeFile,readdir,stat,rm} from 'node:fs/promises';import {execFileSync} from 'node:child_process';import {createHash} from 'node:crypto';
 const python = process.env.PYTHON || 'python3';
+const {version: appVersion} = JSON.parse(await readFile('package.json', 'utf8'));
+if (typeof appVersion !== 'string' || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(appVersion)) {
+  throw Error('Invalid application version in package.json');
+}
 let tracked;
 if (process.env.CORE_FILE_MANIFEST) {
   // Dockerでは.gitを送らず、リポジトリ管理された配布対象一覧を使用する。
@@ -16,7 +20,13 @@ await import('./assets.mjs');
 const allowed=p=>!p.split(/[\\/]/).some(n=>n==='.DS_Store'||n==='Thumbs.db'||n==='__pycache__'||n.startsWith('._')||n.endsWith('.pyc'));
 const copyOptions={recursive:true,filter:allowed};
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
-await cp('app/static','dist/static',copyOptions);await cp('app/static/index.html','dist/index.html');
+await cp('app/static','dist/static',copyOptions);
+const indexTemplate = await readFile('app/static/index.html', 'utf8');
+const versionPlaceholder = '__APP_VERSION__';
+if (!indexTemplate.includes(versionPlaceholder)) throw Error('Missing version placeholder in index.html');
+const index = indexTemplate.replace(versionPlaceholder, `v${appVersion}`);
+await writeFile('dist/static/index.html', index);
+await writeFile('dist/index.html', index.replace('</head>', '<link rel="manifest" href="/manifest.webmanifest"></head>'));
 await cp('browser','dist/browser',copyOptions);await mkdir('dist/pyodide',{recursive:true});for(const name of ['pyodide.mjs','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'])await cp('node_modules/pyodide/'+name,'dist/pyodide/'+name);
 await cp('vendor','dist',copyOptions);await cp('node_modules/@neslinesli93/qpdf-wasm/dist','dist/qpdf',copyOptions);
 await mkdir('dist/vendor/pdfjs/build',{recursive:true});
@@ -31,7 +41,6 @@ const core=files.filter(p=>tracked.has(p)&&!p.startsWith('app/static/')&&!p.star
 execFileSync(python,['-c','import sys,zipfile; z=zipfile.ZipFile("dist/core.zip","w",zipfile.ZIP_DEFLATED); [z.writestr(zipfile.ZipInfo(p,(2026,1,1,0,0,0)),open(p,"rb").read(),compress_type=zipfile.ZIP_DEFLATED) for p in sorted(sys.argv[1:])]',...core]);
 const wheels=JSON.parse(await readFile('assets.lock.json','utf8')).filter(x=>x.path.startsWith('python-wheels/')).map(x=>'/'+x.path);
 await writeFile('dist/wheels.json',JSON.stringify(wheels));
-const html=(await readFile('dist/index.html','utf8')).replace('</head>','<link rel="manifest" href="/manifest.webmanifest"></head>');await writeFile('dist/index.html',html);
 await writeFile('dist/manifest.webmanifest',JSON.stringify({name:'PDF Analyzer',short_name:'PDF Analyzer',start_url:'/',display:'standalone',background_color:'#ffffff',theme_color:'#2457d6',icons:[{src:'/static/favicon.svg',type:'image/svg+xml',sizes:'any',purpose:'any'}]}));
 const pdfData={};for(const [kind,dir] of [['cMapUrl','cmaps'],['standardFontDataUrl','standard_fonts'],['wasmUrl','wasm']])for(const name of await readdir('node_modules/pdfjs-dist/'+dir)){if(name.includes('LICENSE'))continue;pdfData[kind+'/'+name]=(await readFile('node_modules/pdfjs-dist/'+dir+'/'+name)).toString('base64');}
 await writeFile('dist/pdf-data.json',JSON.stringify(pdfData));

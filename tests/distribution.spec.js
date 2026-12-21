@@ -10,3 +10,10 @@ test('static distribution denies unused device permissions and serves the PWA MI
  expect(r.headers()['content-type']).toContain('application/manifest+json');
  expect(fs.readFileSync('docker/nginx.conf','utf8')).toContain('application/manifest+json webmanifest;');
 });
+
+test('start page displays the version of the distributed application', async ({ request }) => {
+  const { version } = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+  const response = await request.get('/');
+  expect(response.ok()).toBe(true);
+  expect(await response.text()).toContain(`<span class="app-version">v${version}</span>`);
+});

@@ -657,6 +657,7 @@ body.resizing-panes, body.resizing-panes * {
 .distribution-links #info-page:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
 #welcome-licenses { margin-top: 14px; text-align: center; font-size: 11px; }
 #welcome-licenses a { color: inherit; text-underline-offset: 2px; }
+.app-version { margin-inline-start: 12px; color: color-mix(in srgb, currentColor 78%, transparent); }
 
 #zoom-limit { padding: 5px 12px; font-size: 12px; color: inherit; border-bottom: 1px solid var(--border); }
 .same-box-details > summary { font-size: 12px; line-height: 1.6; cursor: pointer; }
