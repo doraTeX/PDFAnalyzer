@@ -15,7 +15,11 @@
         <span id="filename">ファイル未選択</span>
         <nav id="document-tools" hidden data-i18n-aria="documentActions">
           <button id="security" type="button" data-i18n="documentInfo"></button>
-          <button id="download-pdf" type="button" data-i18n="downloadPdf">PDFを保存</button>
+          <button id="download-pdf" type="button" aria-label="PDFを保存" title="PDFを保存" data-i18n-aria="downloadPdf" data-i18n-title="downloadPdf">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+            </svg>
+          </button>
         </nav>
       </div>
       <span id="document-expiry" role="status"></span>

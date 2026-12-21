@@ -64,6 +64,10 @@ test('downloads the active tab’s original PDF and filename while offline', asy
   await page.locator('[data-sample="boxes"]').click();
   await page.waitForFunction(() => window.__probe?.verified);
 
+  await expect(savePdf.locator('svg')).toBeVisible();
+  await expect(savePdf).toHaveText('');
+  await expect(savePdf).toHaveAttribute('title', 'PDFを保存');
+
   await context.setOffline(true);
   const downloadOriginal = async (filename, expectedBytes) => {
     const pending = page.waitForEvent('download');
