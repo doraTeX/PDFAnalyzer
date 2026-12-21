@@ -1597,6 +1597,21 @@ $("open-start-screen").addEventListener("click", openStartScreen);
 document.querySelectorAll("[data-sample]").forEach(button => {
   button.addEventListener("click", () => loadDocument(undefined, button.dataset.sample));
 });
+$("download-pdf").addEventListener("click", async () => {
+  if (!doc || !original) return;
+  const {filename} = doc;
+  try {
+    const bytes = await original.getData();
+    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (error) {
+    status("error", true, { message: error.message });
+  }
+});
 $("open-file").onclick=()=>$("file").click();
 $("select-file").onclick=()=>$("welcome-file").click();
 for (const id of ["file", "welcome-file"])

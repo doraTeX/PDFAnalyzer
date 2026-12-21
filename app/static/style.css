@@ -1030,8 +1030,8 @@ footer:has(#analysis-error-details[open]) { height: auto; display: block; paddin
 
 .document-heading { display:flex; align-items:center; gap:8px; flex:1; min-width:0; }
 .document-heading #filename { flex:0 1 auto; min-width:0; }
-.document-heading #document-tools { margin:0; flex-shrink:0; background:transparent; }
-#security { display:inline-flex; align-items:center; justify-content:center; padding:4px 8px; white-space:nowrap; }
+.document-heading #document-tools { margin:0; flex-shrink:0; gap:6px; background:transparent; }
+.document-heading #document-tools button { padding:4px 8px; white-space:nowrap; }
 #tree-primary-actions[hidden] { display:none; }
 
 .font-size-box:has(> .font-size-note) { padding-bottom:6px; }

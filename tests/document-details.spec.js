@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
 function fixture(){
  const stream=(dict,body)=>`<< ${dict} /Length ${Buffer.byteLength(body)} >>\nstream\n${body}\nendstream`;
  const xml='<x xmlns:a="http://www.aiim.org/pdfa/ns/id/" xmlns:u="http://www.aiim.org/pdfua/ns/id/" a:part="3"><a:conformance>U</a:conformance><u:part>1</u:part></x>';
@@ -48,4 +49,30 @@ test('document declarations, XMP, annotations, export, navigation and supplement
  await expect(page.locator('#object-ref')).toHaveValue('12 0 R');
  await expect(page.locator('#tree')).toContainText('/Ascent');
  expect(errors).toEqual([]);
+});
+
+test('downloads the active tab’s original PDF and filename while offline', async ({ page, context }) => {
+  const input = fixture();
+  const sample = await readFile('app/samples/five-distinct-boxes.pdf');
+  await page.goto('/');
+  const savePdf = page.getByRole('button', { name: 'PDFを保存', exact: true });
+  await expect(savePdf).toBeHidden();
+
+  await page.locator('#welcome-file').setInputFiles({ name: '文書.pdf', mimeType: 'application/pdf', buffer: input });
+  await page.waitForFunction(() => window.__probe?.verified);
+  await page.locator('#new-document-tab').click();
+  await page.locator('[data-sample="boxes"]').click();
+  await page.waitForFunction(() => window.__probe?.verified);
+
+  await context.setOffline(true);
+  const downloadOriginal = async (filename, expectedBytes) => {
+    const pending = page.waitForEvent('download');
+    await savePdf.click();
+    const download = await pending;
+    expect(download.suggestedFilename()).toBe(filename);
+    expect(await readFile(await download.path())).toEqual(expectedBytes);
+  };
+  await downloadOriginal('five-distinct-boxes.pdf', sample);
+  await page.getByRole('tab', { name: '文書.pdf', exact: true }).click();
+  await downloadOriginal('文書.pdf', input);
 });
