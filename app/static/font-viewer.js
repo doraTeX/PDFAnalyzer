@@ -23,7 +23,7 @@ function unicodeSummary(data){
 }
 export class FontViewer {
   constructor({manifest,docId,request}){Object.assign(this,{manifest,docId,request});this.serial=0;}
-  close(){this.serial++;this.dialog?.close();this.dialog?.remove();this.dialog=null;this.tree?.reset();this.tree=null;this.geometry=this.data=this.currentGlyph=null;this.glyphs=this.filtered=[];for(const key of ["fontSelect","search","glyphList","internal","internalHelp","canvas","info","glyphSpace","cidDetails","cidForm","cidInput","tabs","controls","noOutline","unicodeInfo"])this[key]=null;}
+  close(){this.serial++;this.dialog?.close();this.dialog?.remove();this.dialog=null;this.tree?.reset();this.tree=null;this.geometry=this.data=this.currentGlyph=null;this.glyphs=this.filtered=[];this.hiddenGids=new Set();for(const key of ["fontSelect","search","glyphVisibility","showAllGids","glyphList","internal","internalHelp","canvas","info","glyphSpace","cidDetails","cidForm","cidInput","tabs","controls","noOutline","unicodeInfo"])this[key]=null;}
   programRef(font){
     const resources=this.manifest().resources;
     if(font){
@@ -61,17 +61,20 @@ export class FontViewer {
     const left=element('section');left.className='font-viewer-left';
     const tabs=element('div');tabs.className='font-viewer-tabs';this.tabs=tabs;
     this.search=element('input');this.search.placeholder=t('glyphSearch');this.search.setAttribute('aria-label',t('glyphSearch'));
+    this.glyphVisibility=element('label');this.glyphVisibility.className='font-glyph-visibility';this.glyphVisibility.hidden=true;
+    this.showAllGids=element('input');this.showAllGids.type='checkbox';
+    this.glyphVisibility.append(this.showAllGids,document.createTextNode(t('showAllGids')));
     this.glyphList=element('div');this.glyphList.className='font-glyph-list';this.glyphList.tabIndex=0;
     this.internal=element('div');this.internal.className='font-internals';this.internal.hidden=true;this.internal.setAttribute('role','tree');
     this.internalHelp=element('div',t('treeHelp'));this.internalHelp.className='tree-help';this.internalHelp.hidden=true;
-    for(const [label,internal] of [[t('glyphs'),false],[t('fontProgram'),true]]){const button=element('button',label);button.onclick=()=>{this.internal.hidden=!internal;this.internalHelp.hidden=!internal;this.glyphList.hidden=internal;this.search.hidden=internal;};tabs.append(button);}
+    for(const [label,internal] of [[t('glyphs'),false],[t('fontProgram'),true]]){const button=element('button',label);button.onclick=()=>{this.internal.hidden=!internal;this.internalHelp.hidden=!internal;this.glyphList.hidden=internal;this.search.hidden=internal;this.glyphVisibility.hidden=internal || !this.hiddenGids?.size;};tabs.append(button);}
     this.cidForm=element('form');this.cidForm.className='font-cid-form';this.cidForm.hidden=true;
     const cidLabel=element('label',t('cidInput'));this.cidInput=element('input');this.cidInput.type='number';this.cidInput.min='0';this.cidInput.max='65535';this.cidInput.step='1';this.cidInput.required=true;this.cidInput.value='0';cidLabel.append(this.cidInput);
     const lookup=element('button',t('cidLookup'));lookup.type='submit';this.cidForm.append(cidLabel,lookup,element('p',t('cidManualNote')));
     this.cidForm.onsubmit=e=>{e.preventDefault();if(this.cidForm.reportValidity())this.lookupCid();};
     left.append(tabs);
     if(node){const context=element('p',node.operator+' · '+node.stream+' · #'+node.index);context.className='node-glyph-context';left.append(context);}
-    left.append(this.cidForm,this.search,this.glyphList,this.internalHelp,this.internal);
+    left.append(this.cidForm,this.search,this.glyphVisibility,this.glyphList,this.internalHelp,this.internal);
     const right=element('section');right.className='font-viewer-right';
     const controls=element('div');controls.className='font-outline-controls';this.layers={};const savedLayers=readFontPreferences('layers');
     for(const key of ['glyphFill','glyphPoints','glyphHandles','glyphGrid','glyphMetrics']){
@@ -91,6 +94,17 @@ export class FontViewer {
     const cancelTimer=setInterval(()=>cancel.hidden=!isProcessing(cancelId),150);this.dialog.addEventListener('close',()=>clearInterval(cancelTimer),{once:true});this.dialog.append(bar,main);document.body.append(this.dialog);
     this.dialog.addEventListener('cancel',()=>this.close());this.dialog.showModal();
     this.search.oninput=()=>this.renderGlyphs();this.glyphList.onscroll=()=>this.renderGlyphWindow();
+    this.showAllGids.onchange=()=>{
+      this.renderGlyphs();
+      if(this.filtered.includes(this.currentGlyph))return;
+      const first=this.filtered.find(g=>g.Name!=='.notdef') || this.filtered[0];
+      if(first)this.selectGlyph(first);
+      else if(!this.search.value.trim()){
+        this.serial++;this.currentGlyph=null;this.geometry=null;this.canvas.replaceChildren();
+        this.metricsPanel.replaceChildren();this.cidDetails.replaceChildren();this.unicodeInfo.replaceChildren();
+        this.info.textContent=t('noGlyphs');
+      }
+    };
     this.glyphList.onkeydown=e=>{if(!['ArrowDown','ArrowUp','Enter'].includes(e.key))return;e.preventDefault();let i=this.filtered.findIndex(g=>g.Name===this.currentGlyph?.Name && g.font_index===this.currentGlyph?.font_index && g.occurrence===this.currentGlyph?.occurrence);i=Math.max(0,Math.min(this.filtered.length-1,i+(e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0)));const step=e.key==='ArrowUp'?-1:1;while(i>=0 && i<this.filtered.length && this.filtered[i].nodeEntry && this.filtered[i].nodeEntry.kind!=='glyph')i+=step;const g=this.filtered[i];if(g){this.glyphList.scrollTop=Math.max(0,i*(this.rowHeight || 30)-this.glyphList.clientHeight/2);this.selectGlyph(g);this.renderGlyphWindow();}};
     installTreeKeyboard(this.internal);this.installPanZoom();
     if(this.fontSelect.value)await this.load(this.fontSelect.value);
@@ -103,13 +117,16 @@ export class FontViewer {
   }
   async load(ref){
     const selection=this.initialSelection;this.initialSelection=null;
-    const token=++this.serial;this.ref=ref;this.geometry=null;this.canvas.replaceChildren();this.info.textContent=t('fontLoading');this.metricsPanel.replaceChildren();this.cidDetails.replaceChildren();this.unicodeInfo.replaceChildren();this.glyphList.replaceChildren();this.internal.replaceChildren();
+    const token=++this.serial;this.ref=ref;this.geometry=null;this.canvas.replaceChildren();this.info.textContent=t('fontLoading');this.metricsPanel.replaceChildren();this.cidDetails.replaceChildren();this.unicodeInfo.replaceChildren();this.glyphList.replaceChildren();this.internal.replaceChildren();this.hiddenGids=new Set();this.glyphVisibility.hidden=true;
     const [num,gen]=ref.split(' ');this.url=`/api/documents/${this.docId()}/objects/${num}/${gen}/font-program`;
     try{
       const context=this.nodeContext;
       const [stream,generation]=context?.stream.split(' ') || [];
-      const data=await this.request(this.url+(context?'?'+new URLSearchParams({node_stream:stream,node_generation:generation,node_index:context.index}):''));if(token!==this.serial)return;
+      const query=context?new URLSearchParams({node_stream:stream,node_generation:generation,node_index:context.index}):'glyph_usage=1';
+      const data=await this.request(this.url+'?'+query);if(token!==this.serial)return;
       this.data=data;
+      this.hiddenGids=new Set((data.unused_empty_glyphs || []).map(([fontIndex,gid])=>`${fontIndex}:${gid}`));
+      this.glyphVisibility.hidden=!this.hiddenGids.size;
       this.dialog.querySelector('.font-viewer-main').classList.toggle('cid-only',!!data.cid_only);
       this.cidForm.hidden=!data.cid_only;this.tabs.hidden=!!data.cid_only;this.search.hidden=!!data.cid_only;this.glyphList.hidden=!!data.cid_only;this.internal.hidden=true;this.internalHelp.hidden=true;
       this.controls.hidden=!!data.cid_only;this.canvas.toggleAttribute('hidden',!!data.cid_only);this.noOutline.hidden=!data.cid_only;
@@ -141,7 +158,7 @@ export class FontViewer {
         if(data.node.truncated){const notice=element('p',t('nodeGlyphLimit'));notice.className='node-glyph-context';this.tabs.after(notice);}
       }
       this.search.value='';this.renderGlyphs();
-      const first=this.glyphs.find(g=>selection && g.Name===selection.name && (g.font_index || 0)===selection.font_index) || this.glyphs.find(g=>g.Name && g.Name!=='.notdef') || this.glyphs.find(g=>!g.nodeEntry || g.nodeEntry.kind==='glyph');
+      const first=this.filtered.find(g=>selection && g.Name===selection.name && (g.font_index || 0)===selection.font_index) || this.filtered.find(g=>g.Name && g.Name!=='.notdef') || this.filtered.find(g=>!g.nodeEntry || g.nodeEntry.kind==='glyph');
       if(first)await this.selectGlyph(first);
       else this.info.textContent=t('noGlyphs');
     }catch(error){if(token===this.serial)this.info.textContent=t(error.uiKey || 'fontDecodeFailed',error.values || {message:error.message});}
@@ -157,7 +174,7 @@ export class FontViewer {
   }
   renderGlyphs(){
     const query=this.search.value.trim().toLowerCase();
-    this.filtered=this.glyphs.filter(g=>`${g.nodeEntry?JSON.stringify(g.nodeEntry):''} ${g.GID} ${g.Name} ${g.cids?.join(' ') || g.cid || ''} ${g.unicode} ${g.character}`.toLowerCase().includes(query));
+    this.filtered=this.glyphs.filter(g=>(this.showAllGids.checked || !this.hiddenGids.has(`${g.font_index || 0}:${g.GID}`)) && `${g.nodeEntry?JSON.stringify(g.nodeEntry):''} ${g.GID} ${g.Name} ${g.cids?.join(' ') || g.cid || ''} ${g.unicode} ${g.character}`.toLowerCase().includes(query));
     this.rowHeight=this.nodeContext?64:30;
     this.glyphList.scrollTop=0;this.glyphSpace=element('div');this.glyphSpace.style.cssText=`position:relative;height:${this.filtered.length*this.rowHeight}px`;
     this.glyphList.replaceChildren(this.glyphSpace);this.renderGlyphWindow();

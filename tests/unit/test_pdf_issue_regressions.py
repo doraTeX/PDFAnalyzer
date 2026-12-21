@@ -16,7 +16,7 @@ from pypdf.generic import (
 )
 
 from app.font_inspection import inspect_font
-from app.node_glyphs import node_glyphs
+from app.node_glyphs import initial_cid_index, node_glyphs, unused_empty_glyphs
 from app.trace import prepare
 
 
@@ -30,17 +30,18 @@ def stream(writer, data):
     return writer._add_object(obj)
 
 
-def truetype_program(*, include_cmap=False):
+def truetype_program(*, include_cmap=False, extra_empty=False):
     builder = FontBuilder(1000, isTTF=True)
-    builder.setupGlyphOrder(['.notdef', 'sample'])
+    order = ['.notdef', 'sample', 'space', 'unused'] if extra_empty else ['.notdef', 'sample']
+    builder.setupGlyphOrder(order)
     builder.setupCharacterMap({0x3087: 'sample'})
     pen = TTGlyphPen(None)
     pen.moveTo((50, 50))
     pen.lineTo((450, 50))
     pen.lineTo((250, 450))
     pen.closePath()
-    builder.setupGlyf({'.notdef': TTGlyphPen(None).glyph(), 'sample': pen.glyph()})
-    builder.setupHorizontalMetrics({'.notdef': (500, 0), 'sample': (500, 50)})
+    builder.setupGlyf({name: pen.glyph() if name == 'sample' else TTGlyphPen(None).glyph() for name in order})
+    builder.setupHorizontalMetrics({name: (500, 50 if name == 'sample' else 0) for name in order})
     builder.setupHorizontalHeader(ascent=800, descent=-200)
     builder.setupNameTable({'familyName': 'PDF Analyzer Test', 'styleName': 'Regular'})
     builder.setupOS2()
@@ -130,7 +131,7 @@ class PdfIssueRegressions(unittest.TestCase):
 
     def font_fixture(self, encoding, *, truetype=False, cff=False, to_unicode=None,
                      cid=7926, code=None, collection='Japan1', cid_info=None,
-                     cff_ordering='Japan1', include_cmap=False, repeat=False, wrapped_cff=False):
+                     cff_ordering='Japan1', include_cmap=False, repeat=False, wrapped_cff=False, extra_empty=False):
         writer = PdfWriter()
         page = writer.add_blank_page(100, 100)
         descendant = dictionary(
@@ -144,9 +145,10 @@ class PdfIssueRegressions(unittest.TestCase):
         )
         if truetype:
             descendant[NameObject('/FontDescriptor')] = writer._add_object(dictionary(
-                Type=NameObject('/FontDescriptor'), FontFile2=stream(writer, truetype_program(include_cmap=include_cmap)),
+                Type=NameObject('/FontDescriptor'), FontFile2=stream(writer, truetype_program(include_cmap=include_cmap, extra_empty=extra_empty)),
             ))
-            descendant[NameObject('/CIDToGIDMap')] = stream(writer, bytes(cid * 2) + b'\x00\x01')
+            gids = b'\x00\x01\x00\x02\x00\x03' if extra_empty else b'\x00\x01'
+            descendant[NameObject('/CIDToGIDMap')] = stream(writer, bytes(cid * 2) + gids)
         if cff:
             program = stream(writer, cff_program([cid], cff_ordering, wrapped=wrapped_cff))
             program.get_object()[NameObject('/Subtype')] = NameObject(
@@ -165,6 +167,8 @@ class PdfIssueRegressions(unittest.TestCase):
         operands = f'<{code:04X}>'
         if repeat:
             operands = f'{operands} -100 {operands}'
+        if extra_empty:
+            operands += f' <{code + 1:04X}>'
         content = stream(writer, f'BT /F1 10 Tf [{operands}] TJ ET'.encode('ascii'))
         page[NameObject('/Contents')] = content
         page[NameObject('/Resources')] = dictionary(Font=dictionary(F1=ref))
@@ -290,3 +294,27 @@ class PdfIssueRegressions(unittest.TestCase):
                 entry = node_glyphs(self.source, font, 0, context, listing)['entries'][1]
                 self.assertEqual(entry['cid'], cid)
                 self.assertEqual(entry['glyph']['character'], text)
+
+    def test_hide_only_unused_empty_gids(self):
+        font, context = self.font_fixture(
+            '/Identity-H', truetype=True, cid=912, extra_empty=True,
+            to_unicode=b'2 beginbfchar <0390> <3087> <0391> <0020> endbfchar',
+        )
+        stream_ref = f"{context['stream']} {context['generation']} R"
+        source = dict(operator='TJ', stream=stream_ref, index=context['index'], font={'ref': f'{font} 0 R'})
+        manifest = {'pages': [{'number': 1, 'rows': [source]}], 'sources': {'s1': source}}
+        index_file = self.source.with_name('initial-cid-index.json')
+        index_file.write_text(json.dumps(initial_cid_index(manifest)))
+        listing = inspect_font(self.source, font, 0, include_empty=True)
+        self.assertEqual([g['GID'] for g in listing['glyphs'] if g.get('empty_outline')], [0, 2, 3])
+        self.assertEqual(unused_empty_glyphs(self.source, font, 0, listing), [(0, 0), (0, 3)])
+        node = node_glyphs(self.source, font, 0, context, listing)
+        self.assertEqual(node['entries'][-1]['text'], ' ')
+        self.assertEqual(node['entries'][-1]['glyph']['GID'], 2)
+
+        # An unvisited form may use another GID. Keep all candidates in that case.
+        manifest['structure'] = {'qpdf': [{}, {'obj:99 0 R': {'stream': {'dict': {
+            '/Subtype': '/Form', '/Length': 10,
+        }}}}]}
+        index_file.write_text(json.dumps(initial_cid_index(manifest)))
+        self.assertEqual(unused_empty_glyphs(self.source, font, 0, listing), [])

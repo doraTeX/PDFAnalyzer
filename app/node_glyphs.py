@@ -41,21 +41,8 @@ def cid_collection(font):
         return None
 
 
-def node_glyphs(source, objnum, generation, context, listing, password='', *, reader=None, cache=None):
-    if reader is None:
-        reader=PdfReader(source)
-        if reader.is_encrypted:reader.decrypt(password)
-    font=reader.get_object(IndirectObject(objnum,generation,reader))
-    operands,operator=text_operation(reader,context,{} if cache is None else cache)
-    parts=operands[0] if operator==b'TJ' else [operands[-1]]
-    glyphs=listing.get('glyphs',[])
-    font_data = listing['font']
-    cff_fonts = list(font_data.get('Fonts', {}).values())
-    if cff_fonts:
-        glyphs=[dict(g,font_index=i) for i,f in enumerate(cff_fonts) for g in f.get('Charset',[])]
-    cff_collections = [tuple(font.get('ROS', ())[:2]) for font in cff_fonts]
-    wrapped_fonts = font_data.get('CFF ', {}).get('Fonts', {})
-    wrapped_collection = tuple(next(iter(wrapped_fonts.values()), {}).get('ROS', ())[:2])
+def glyph_decoder(font, glyphs):
+    """Build the code-to-glyph mapping once for a font."""
     byname={g['Name']:g for g in glyphs}
     bycid={}
     for g in glyphs:
@@ -65,9 +52,7 @@ def node_glyphs(source, objnum, generation, context, listing, password='', *, re
     names={}
     cmap = None
     vertical = False
-    ros = None
     if composite:
-        ros = cid_collection(font)
         vertical = encoding == '/Identity-V'
         if encoding not in ('/Identity-H','/Identity-V'):
             if not isinstance(encoding,str):raise ValueError('Embedded Encoding CMap is not supported for node glyph analysis')
@@ -101,6 +86,45 @@ def node_glyphs(source, objnum, generation, context, listing, password='', *, re
             for item in encoding.get_object().get('/Differences',[]):
                 if isinstance(item,int):pos=item
                 else:names[pos]=byname.get(str(item).lstrip('/'));pos+=1
+
+    def decode(raw):
+        offset=0
+        while offset<len(raw):
+            start=offset;cid=None
+            if not composite:
+                offset+=1;g=names.get(raw[start])
+            elif cmap is None:
+                offset=min(len(raw),offset+2)
+                cid=int.from_bytes(raw[start:offset],'big') if offset-start==2 else None
+                g=bycid.get(cid)
+            else:
+                node=cmap
+                while offset<len(raw) and isinstance(node,dict):
+                    node=node.get(raw[offset]);offset+=1
+                    if node is None:break
+                cid=node if isinstance(node,int) else None;g=bycid.get(cid)
+            yield start, offset, cid, g
+
+    return decode, vertical
+
+
+def node_glyphs(source, objnum, generation, context, listing, password='', *, reader=None, cache=None):
+    if reader is None:
+        reader=PdfReader(source)
+        if reader.is_encrypted:reader.decrypt(password)
+    font=reader.get_object(IndirectObject(objnum,generation,reader))
+    operands,operator=text_operation(reader,context,{} if cache is None else cache)
+    parts=operands[0] if operator==b'TJ' else [operands[-1]]
+    glyphs=listing.get('glyphs',[])
+    font_data = listing['font']
+    cff_fonts = list(font_data.get('Fonts', {}).values())
+    if cff_fonts:
+        glyphs=[dict(g,font_index=i) for i,f in enumerate(cff_fonts) for g in f.get('Charset',[])]
+    cff_collections = [tuple(font.get('ROS', ())[:2]) for font in cff_fonts]
+    wrapped_fonts = font_data.get('CFF ', {}).get('Fonts', {})
+    wrapped_collection = tuple(next(iter(wrapped_fonts.values()), {}).get('ROS', ())[:2])
+    decode, vertical = glyph_decoder(font, glyphs)
+    ros = cid_collection(font) if font.get('/Subtype') == '/Type0' else None
     unicode={}
     if '/ToUnicode' in font:
         try:unicode=mappings(font['/ToUnicode'])
@@ -120,22 +144,8 @@ def node_glyphs(source, objnum, generation, context, listing, password='', *, re
             entries.append({'kind':'adjustment','value':float(part),'part':part_index});continue
         raw=bytes(part)
         entries.append({'kind':'string','part':part_index,'bytes':len(raw)})
-        offset=0
-        while offset<len(raw):
+        for start, offset, cid, g in decode(raw):
             if len(entries)>=LIMIT:truncated=True;break
-            start=offset;cid=None
-            if not composite:
-                offset+=1;g=names.get(raw[start])
-            elif cmap is None:
-                offset=min(len(raw),offset+2)
-                cid=int.from_bytes(raw[start:offset],'big') if offset-start==2 else None
-                g=bycid.get(cid)
-            else:
-                node=cmap
-                while offset<len(raw) and isinstance(node,dict):
-                    node=node.get(raw[offset]);offset+=1
-                    if node is None:break
-                cid=node if isinstance(node,int) else None;g=bycid.get(cid)
             if cid is not None:
                 if listing.get('cid_only'):
                     g = {'Name': '__cid__', 'cid': cid, **collection_candidate(cid, ros)}
@@ -155,6 +165,7 @@ def node_glyphs(source, objnum, generation, context, listing, password='', *, re
 def initial_cid_index(manifest):
     """Bounded occurrence index written once during analysis, without PDF text."""
     fonts={};scanned=0
+    all_fonts_known = True
     for page in manifest.get('pages', []):
         stack=iter_rows(page.get('rows', []))
         for row in stack:
@@ -162,14 +173,28 @@ def initial_cid_index(manifest):
             if scanned>LIMIT:return {'fonts':fonts,'complete':False}
             if row.get('operator') not in ('Tj','TJ',"'",'"'):continue
             target=row.get('font',{}).get('ref')
-            if not target:continue
+            if not target:
+                all_fonts_known = False
+                continue
             record=fonts.setdefault(target,{'contexts':[],'complete':True})
             if len(record['contexts'])>=INITIAL_SCAN_LIMIT:
                 record['complete']=False;continue
             num,gen,_=row['stream'].split()
             record['contexts'].append({'page':page['number'],'stream':int(num),
                                        'generation':int(gen),'index':row['index']})
-    return {'fonts':fonts,'complete':True}
+    # Page tracing follows page streams and invoked Form XObjects. Leave the
+    # list intact if another content source may use a glyph we have not seen.
+    traced = {source['stream'] for source in manifest.get('sources', {}).values()}
+    objects = manifest.get('structure', {}).get('qpdf', [{}, {}])[1]
+    for key, obj in objects.items():
+        stream = obj.get('stream', {}).get('dict', {})
+        value = obj.get('value')
+        if (stream.get('/PatternType') == 1
+                or stream.get('/Subtype') == '/Form' and key[4:] not in traced and stream.get('/Length') != 0
+                or isinstance(value, dict) and value.get('/Subtype') == '/Type3'):
+            all_fonts_known = False
+            break
+    return {'fonts': fonts, 'complete': True, 'usage_complete': all_fonts_known}
 
 
 def iter_rows(rows):
@@ -180,6 +205,51 @@ def iter_rows(rows):
         if row is None:stack.pop();continue
         yield row
         if row.get('children'):stack.append(iter(row['children']))
+
+
+def unused_empty_glyphs(source, objnum, generation, listing, password=''):
+    """Only hide empty slots when all indexed uses of the font can be resolved."""
+    glyphs = listing.get('glyphs', [])
+    cff_fonts = listing['font'].get('Fonts', {})
+    if cff_fonts:
+        glyphs = [dict(g, font_index=i) for i, f in enumerate(cff_fonts.values()) for g in f.get('Charset', [])]
+    candidates = {(g.get('font_index', 0), g['GID']) for g in glyphs if g.get('empty_outline')}
+    if not candidates:
+        return []
+    try:
+        index = json.loads(Path(source).with_name('initial-cid-index.json').read_text())
+        record = index['fonts'].get(f'{objnum} {generation} R', {'contexts': [], 'complete': True})
+        if not index['complete'] or not index.get('usage_complete') or not record['complete']:
+            return []
+        reader = PdfReader(source)
+        if reader.is_encrypted:
+            reader.decrypt(password)
+        font = reader.get_object(IndirectObject(objnum, generation, reader))
+        if font.get('/Type') != '/Font':
+            return []
+        decode, _ = glyph_decoder(font, glyphs)
+        cache = {}
+        remaining = 1_000_000
+        for context in record['contexts']:
+            operands, operator = text_operation(reader, context, cache)
+            parts = operands[0] if operator == b'TJ' else [operands[-1]]
+            for part in parts:
+                if isinstance(part, (int, float)):
+                    continue
+                raw = bytes(part)
+                remaining -= len(raw)
+                if remaining < 0:
+                    return []
+                for _, _, _, glyph in decode(raw):
+                    if glyph is None:
+                        return []
+                    candidates.discard((glyph.get('font_index', 0), glyph['GID']))
+                if not candidates:
+                    return []
+        return sorted(candidates)
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, PdfReadError,
+            CMapDB.CMapNotFound):
+        return []
 
 
 def first_used_cid(source, objnum, generation, listing, password=''):

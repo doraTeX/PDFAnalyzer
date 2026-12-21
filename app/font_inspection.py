@@ -67,7 +67,17 @@ def glyphs(charstrings):
     return result
 
 
-def type1(data):
+def mark_empty_charstrings(glyph_info, charstrings):
+    """Recognize empty charstrings without evaluating components or subroutines."""
+    for glyph in glyph_info:
+        commands = charstrings[glyph['Name']]['Instructions']
+        if all(command.split()[-1] in ('hsbw', 'sbw', 'endchar')
+               and (not command.endswith('endchar') or len(command.split()) <= 2)
+               for command in commands):
+            glyph['empty_outline'] = True
+
+
+def type1(data, *, include_empty=False):
     # PDF FontFile contains the decoded Type1 segments, without a PFB wrapper.
     # T1Font.parse uses FontTools' restricted PostScript parser, not Ghostscript.
     font = t1Lib.T1Font.__new__(t1Lib.T1Font)
@@ -91,7 +101,10 @@ def type1(data):
     for key in ("ForceBold", "RndStemUp"):
         if key in private:
             private[key] = bool(private[key])
-    return {"format": "Type 1 (PostScript)", "font": result, "glyphs": [{"GID": i, "Name": name, **unicode_info(name)} for i, name in enumerate(source["CharStrings"])]}
+    glyph_info = [{"GID": i, "Name": name, **unicode_info(name)} for i, name in enumerate(source["CharStrings"])]
+    if include_empty:
+        mark_empty_charstrings(glyph_info, result["CharStrings"])
+    return {"format": "Type 1 (PostScript)", "font": result, "glyphs": glyph_info}
 
 
 def cff_dictionary(dictionary, raw=None):
@@ -112,7 +125,7 @@ def cff_dictionary(dictionary, raw=None):
     return result
 
 
-def cff_fonts(cff, raw=None):
+def cff_fonts(cff, raw=None, *, include_empty=False):
     fonts = {}
     for name in cff.fontNames:
         top = cff[name]
@@ -141,6 +154,8 @@ def cff_fonts(cff, raw=None):
             if "FDSelect" in top.rawDict:
                 data["FDSelect format"] = raw[top.rawDict["FDSelect"]]
         data["CharStrings"] = glyphs(top.CharStrings)
+        if include_empty:
+            mark_empty_charstrings(data["Charset"], data["CharStrings"])
         entries=data.get("CharStrings INDEX", {}).get("Entries", [])
         for gid, glyph in enumerate(top.charset):
             if gid < len(entries):data["CharStrings"][glyph]["Storage"] = entries[gid]
@@ -148,7 +163,7 @@ def cff_fonts(cff, raw=None):
     return {**(cff_layout(raw) if raw else {}), "Fonts": fonts, "GlobalSubrs": [plain(subr) for subr in cff.GlobalSubrs]}
 
 
-def inspect_font(source, objnum, generation, glyph=None, font_index=0, password="", cid=None):
+def inspect_font(source, objnum, generation, glyph=None, font_index=0, password="", cid=None, *, include_empty=False):
     reader = PdfReader(source)
     if reader.is_encrypted:
         reader.decrypt(password)
@@ -177,7 +192,8 @@ def inspect_font(source, objnum, generation, glyph=None, font_index=0, password=
                              "ROS": list(ros), "Embedded": False}}
         if not isinstance(program, IndirectObject):
             raise ValueError("Expected an indirect embedded font stream")
-        result = inspect_font(source, program.idnum, program.generation, glyph, font_index, password)
+        result = inspect_font(source, program.idnum, program.generation, glyph, font_index, password,
+                              include_empty=include_empty)
         if descendant.get('/Subtype') == '/CIDFontType2':
             with TTFont(BytesIO(program.get_object().get_data()), fontNumber=font_index) as tt:
                 names = tt.getGlyphOrder()
@@ -207,11 +223,11 @@ def inspect_font(source, objnum, generation, glyph=None, font_index=0, password=
         result['pdf_tounicode']={'status':'no_context','mappings':[]}
         return result
     if ("/Length1" in stream and "/Length2" in stream) or data.startswith(b"%!PS-AdobeFont"):
-        return type1(data)
+        return type1(data, include_empty=include_empty)
     if subtype in ("/Type1C", "/CIDFontType0C"):
         cff = CFFFontSet()
         cff.decompile(BytesIO(data), None)
-        return {"format": "CFF", "font": cff_fonts(cff, data)}
+        return {"format": "CFF", "font": cff_fonts(cff, data, include_empty=include_empty)}
     if subtype == "/OpenType" or data[:4] in (b"\x00\x01\x00\x00", b"OTTO", b"true", b"ttcf"):
         with TTFont(BytesIO(data), fontNumber=0) as font:
             result = {
@@ -228,10 +244,24 @@ def inspect_font(source, objnum, generation, glyph=None, font_index=0, password=
             if "cmap" in font:
                 cmap = font.getBestCmap() or {}
                 result["CMap"] = {f"U+{code:04X}": name for code, name in cmap.items()}
+            # Fonts can contain visible color/bitmap glyphs without a base outline.
+            include_empty = include_empty and not any(tag in font for tag in ('SVG ', 'COLR', 'CBDT', 'EBDT', 'bdat', 'sbix'))
             for tag in ("CFF ", "CFF2"):
                 if tag in font:
-                    result[tag] = cff_fonts(font[tag].cff)
+                    result[tag] = cff_fonts(font[tag].cff, include_empty=include_empty)
             glyph_info = [{"GID": i, "Name": name, **unicode_info(name)} for i, name in enumerate(font.getGlyphOrder())]
+            if include_empty:
+                if 'loca' in font and 'glyf' in font:
+                    offsets = font['loca'].locations
+                    data = font.reader['glyf']
+                    for entry, start, end in zip(glyph_info, offsets, offsets[1:]):
+                        if start == end or (end - start >= 10 and data[start:start+2] == b'\0\0'):
+                            entry['empty_outline'] = True
+                for tag in ('CFF ', 'CFF2'):
+                    fonts = result.get(tag, {}).get('Fonts', {})
+                    if fonts:
+                        charstrings = next(iter(fonts.values()))['CharStrings']
+                        mark_empty_charstrings(glyph_info, charstrings)
             by_name = {g["Name"]: g for g in glyph_info}
             for code, name in cmap.items():
                 g = by_name[name]

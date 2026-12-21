@@ -6,7 +6,7 @@ from app.trace import prepare
 from app.compact import compact_manifest, write_page_manifests
 from app.font_inspection import inspect_font
 from app.inspection import image_details
-from app.node_glyphs import first_used_cid, node_glyphs, initial_cid_index
+from app.node_glyphs import first_used_cid, node_glyphs, initial_cid_index, unused_empty_glyphs
 from app.cmap_metadata import cmap_ros
 from app.stream_format import default_stream_format
 
@@ -32,7 +32,11 @@ def _dispatch(raw, progress):
         return 'null'
     if action=='font':
         num,gen=r['num'],r['gen'];glyph=r.get('glyph');node=r.get('node')
-        result=inspect_font(str(source),num,gen,glyph,r.get('font_index',0),password=password,cid=r.get('cid'))
+        check_usage = r.get('glyph_usage') and glyph is None and not node
+        result=inspect_font(str(source),num,gen,glyph,r.get('font_index',0),password=password,
+                            cid=r.get('cid'),include_empty=check_usage)
+        if check_usage:
+            result['unused_empty_glyphs'] = unused_empty_glyphs(str(source),num,gen,result,password)
         if result.get('cid_only') and glyph is None and not node:result['initial_cid']=first_used_cid(str(source),num,gen,result,password)
         if node:result['node']=node_glyphs(str(source),num,gen,node,result,password)
         return json.dumps(result,allow_nan=False)

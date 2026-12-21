@@ -93,7 +93,7 @@ async function route(url,options){
     return (await d.py.call({stream:r.stdout,request:{action:'stream',decoded,offset:Number(s.get('offset')||0),length:Number(s.get('length')||4096)}},[r.stdout.buffer])).result;
    }
    if(action==='image-stats')return (await d.py.call({request:{action:'image',num,gen}})).result;
-   if(action==='font-program')return (await d.py.call({request:{action:'font',num,gen,glyph:s.get('glyph'),font_index:Number(s.get('font_index')||0),cid:s.has('cid')?Number(s.get('cid')):null,node:s.has('node_stream')?{stream:Number(s.get('node_stream')),generation:Number(s.get('node_generation')||0),index:Number(s.get('node_index'))}:null}})).result;
+   if(action==='font-program')return (await d.py.call({request:{action:'font',num,gen,glyph:s.get('glyph'),font_index:Number(s.get('font_index')||0),glyph_usage:s.has('glyph_usage'),cid:s.has('cid')?Number(s.get('cid')):null,node:s.has('node_stream')?{stream:Number(s.get('node_stream')),generation:Number(s.get('node_generation')||0),index:Number(s.get('node_index'))}:null}})).result;
   }finally{end(d);}
  }
  throw Error('Unknown browser operation: '+u.pathname);
