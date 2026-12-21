@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from app.font_geometry import unicode_info
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 from pypdf.generic import IndirectObject, ContentStream
 from pdfminer.cmapdb import CMapDB
 from pdfminer.encodingdb import ENCODING
@@ -30,6 +31,16 @@ def text_operation(reader, context, cache):
         raise InvalidNodeContext('invalidNodeContext') from exc
 
 
+def cid_collection(font):
+    """Get optional collection metadata without making text decoding depend on it."""
+    try:
+        descendant = font['/DescendantFonts'][0].get_object()
+        info = descendant['/CIDSystemInfo']
+        return str(info['/Registry']), str(info['/Ordering'])
+    except (AttributeError, IndexError, KeyError, PdfReadError, TypeError, ValueError):
+        return None
+
+
 def node_glyphs(source, objnum, generation, context, listing, password='', *, reader=None, cache=None):
     if reader is None:
         reader=PdfReader(source)
@@ -38,8 +49,13 @@ def node_glyphs(source, objnum, generation, context, listing, password='', *, re
     operands,operator=text_operation(reader,context,{} if cache is None else cache)
     parts=operands[0] if operator==b'TJ' else [operands[-1]]
     glyphs=listing.get('glyphs',[])
-    if listing['font'].get('Fonts'):
-        glyphs=[dict(g,font_index=i) for i,f in enumerate(listing['font']['Fonts'].values()) for g in f.get('Charset',[])]
+    font_data = listing['font']
+    cff_fonts = list(font_data.get('Fonts', {}).values())
+    if cff_fonts:
+        glyphs=[dict(g,font_index=i) for i,f in enumerate(cff_fonts) for g in f.get('Charset',[])]
+    cff_collections = [tuple(font.get('ROS', ())[:2]) for font in cff_fonts]
+    wrapped_fonts = font_data.get('CFF ', {}).get('Fonts', {})
+    wrapped_collection = tuple(next(iter(wrapped_fonts.values()), {}).get('ROS', ())[:2])
     byname={g['Name']:g for g in glyphs}
     bycid={}
     for g in glyphs:
@@ -47,11 +63,17 @@ def node_glyphs(source, objnum, generation, context, listing, password='', *, re
     composite=font.get('/Subtype')=='/Type0'
     encoding=font.get('/Encoding')
     names={}
-    cmap=None
+    cmap = None
+    vertical = False
+    ros = None
     if composite:
+        ros = cid_collection(font)
+        vertical = encoding == '/Identity-V'
         if encoding not in ('/Identity-H','/Identity-V'):
             if not isinstance(encoding,str):raise ValueError('Embedded Encoding CMap is not supported for node glyph analysis')
-            cmap=CMapDB.get_cmap(encoding.lstrip('/')).code2cid
+            cmap = CMapDB.get_cmap(encoding.lstrip('/'))
+            vertical = cmap.is_vertical()
+            cmap = cmap.code2cid
     else:
         descriptor=font['/FontDescriptor'] if '/FontDescriptor' in font else {}
         program=descriptor.get('/FontFile',descriptor.get('/FontFile3',descriptor.get('/FontFile2')))
@@ -83,6 +105,14 @@ def node_glyphs(source, objnum, generation, context, listing, password='', *, re
     if '/ToUnicode' in font:
         try:unicode=mappings(font['/ToUnicode'])
         except (ValueError,KeyError,IndexError,TypeError,OverflowError):pass
+    collection_candidates = {}
+    def collection_candidate(cid, collection):
+        key = (cid, collection)
+        if key not in collection_candidates:
+            info = unicode_info(f'cid{cid}', collection, vertical=vertical)
+            collection_candidates[key] = {field: info[field] for field in ('unicode', 'character', 'unicode_source')}
+        return collection_candidates[key]
+
     entries=[];occurrence=0;truncated=False
     for part_index,part in enumerate(parts):
         if len(entries)>=LIMIT:truncated=True;break
@@ -106,8 +136,15 @@ def node_glyphs(source, objnum, generation, context, listing, password='', *, re
                     node=node.get(raw[offset]);offset+=1
                     if node is None:break
                 cid=node if isinstance(node,int) else None;g=bycid.get(cid)
-            if listing.get('cid_only') and cid is not None:
-                g={'Name':'__cid__','cid':cid,**unicode_info('cid'+str(cid),listing['font'].get('ROS'))}
+            if cid is not None:
+                if listing.get('cid_only'):
+                    g = {'Name': '__cid__', 'cid': cid, **collection_candidate(cid, ros)}
+                elif g is not None and not g.get('unicode_source'):
+                    # Use the same embedded CFF collection as the font's Charset lookup.
+                    embedded = cff_collections[g['font_index']] if cff_fonts else wrapped_collection
+                    candidate = collection_candidate(cid, embedded or ros)
+                    if candidate['character']:
+                        g = {**g, **candidate}
             code=raw[start:offset];occurrence+=1
             entries.append({'kind':'glyph','occurrence':occurrence,'part':part_index,'offset':start,
                             'code':code.hex().upper(),'cid':cid,'text':unicode.get(code),

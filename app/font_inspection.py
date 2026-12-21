@@ -224,14 +224,16 @@ def inspect_font(source, objnum, generation, glyph=None, font_index=0, password=
                 result["Names"] = [
                     {"nameID": n.nameID, "platformID": n.platformID, "encodingID": n.platEncID,
                      "languageID": n.langID, "value": n.toUnicode()} for n in font["name"].names]
+            cmap = {}
             if "cmap" in font:
-                result["CMap"] = {f"U+{code:04X}": name for code, name in (font.getBestCmap() or {}).items()}
+                cmap = font.getBestCmap() or {}
+                result["CMap"] = {f"U+{code:04X}": name for code, name in cmap.items()}
             for tag in ("CFF ", "CFF2"):
                 if tag in font:
                     result[tag] = cff_fonts(font[tag].cff)
             glyph_info = [{"GID": i, "Name": name, **unicode_info(name)} for i, name in enumerate(font.getGlyphOrder())]
             by_name = {g["Name"]: g for g in glyph_info}
-            for code, name in (font.getBestCmap() or {}).items():
+            for code, name in cmap.items():
                 g = by_name[name]
                 if g["unicode_source"] != "OpenType cmap":
                     g.update(unicode="", character="", unicode_source="OpenType cmap")

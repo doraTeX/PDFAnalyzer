@@ -11,16 +11,26 @@ from app.cid_mapping import cid_details
 from app.font_metrics import opentype_metrics, postscript_metrics, add_metric
 
 
-def unicode_info(name, ros=None):
+# These are the CID-to-Unicode tables shipped by the pinned pdfminer.six.
+UNICODE_COLLECTIONS = {'Adobe-Japan1', 'Adobe-GB1', 'Adobe-CNS1', 'Adobe-Korea1'}
+
+
+def unicode_info(name, ros=None, *, vertical=False):
     cid = int(name[3:]) if name.startswith('cid') and name[3:].isdigit() else None
     text, origin = '', None
-    if cid is not None and ros:
-        collection = f'{ros[0]}-{ros[1]}'
-        try:
-            text = CMapDB.get_unicode_map(collection).get_unichr(cid)
-            origin = collection
-        except (KeyError, CMapDB.CMapNotFound):
-            pass
+    collection = f'{ros[0]}-{ros[1]}' if ros else None
+    if cid is not None and collection in UNICODE_COLLECTIONS:
+        # Keep existing collection mappings, supplementing missing CIDs in vertical text.
+        for writing_mode in ((False, True) if vertical else (False,)):
+            try:
+                text = CMapDB.get_unicode_map(collection, vertical=writing_mode).get_unichr(cid)
+                if text:
+                    origin = collection
+                    break
+            except KeyError:
+                continue
+            except CMapDB.CMapNotFound:
+                break
     if not text:
         text = agl.toUnicode(name)
         if text:
@@ -98,7 +108,8 @@ def glyph_outline(data, subtype, name, font_index=0):
         metrics=opentype_metrics(tt,name)
         units = tt['head'].unitsPerEm
         matrix, font_box = [1/units, 0, 0, 1/units, 0, 0], [tt['head'].xMin, tt['head'].yMin, tt['head'].xMax, tt['head'].yMax]
-        chars = [chr(code) for code, glyph in (tt.getBestCmap() or {}).items() if glyph == name]
+        cmap = tt.getBestCmap() if 'cmap' in tt else None
+        chars = [chr(code) for code, glyph in (cmap or {}).items() if glyph == name]
         if 'CFF ' in tt:
             ros = getattr(tt['CFF '].cff.topDictIndex[0], 'ROS', None)
         metadata = unicode_info(name, ros)

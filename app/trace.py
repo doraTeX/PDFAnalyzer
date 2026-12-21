@@ -66,8 +66,12 @@ def operation_text(operands, operator):
 
 class SourceContentStream(ContentStream):
     """Record operation byte boundaries using pypdf's own content parser."""
-    def _parse_content_stream(self, stream):
+    def __init__(self, stream, pdf, forced_encoding=None):
         self.spans = []
+        super().__init__(stream, pdf, forced_encoding=forced_encoding)
+
+    def _parse_content_stream(self, stream):
+        self.spans.clear()
         owner = self
         class Operations(list):
             def append(self, operation):
