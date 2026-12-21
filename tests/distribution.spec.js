@@ -11,9 +11,15 @@ test('static distribution denies unused device permissions and serves the PWA MI
  expect(fs.readFileSync('docker/nginx.conf','utf8')).toContain('application/manifest+json webmanifest;');
 });
 
-test('start page displays the version of the distributed application', async ({ request }) => {
+test('start page displays the version with the application title in both languages', async ({ page }) => {
   const { version } = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-  const response = await request.get('/');
-  expect(response.ok()).toBe(true);
-  expect(await response.text()).toContain(`<span class="app-version">v${version}</span>`);
+  await page.goto('/');
+  const heading = page.getByRole('heading', { name: `PDF Analyzer v${version}` });
+  await expect(heading.locator('.app-version')).toHaveText(`v${version}`);
+  await expect(page.locator('#welcome-licenses').getByRole('link', { name: '第三者ライセンス' })).toBeVisible();
+
+  await page.locator('#language').selectOption('en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(heading.locator('.app-version')).toBeVisible();
+  await expect(page.locator('#welcome-licenses')).not.toContainText(`v${version}`);
 });

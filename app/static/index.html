@@ -46,7 +46,10 @@
     <section id="welcome">
       <div class="drop-card" id="dropzone">
         <img class="welcome-logo" src="/static/logo.svg" width="72" height="72" alt="" />
-        <h1 data-i18n="appTitle">PDF Analyzer</h1>
+        <h1>
+          <span data-i18n="appTitle">PDF Analyzer</span>
+          <span class="app-version">__APP_VERSION__</span>
+        </h1>
         <p data-i18n="uploadHelp">
           ファイルを選択するか、この領域にドラッグ＆ドロップしてください。
         </p>
@@ -89,7 +92,6 @@
       </div>
       <div id="welcome-licenses">
         <a href="/licenses/" target="_blank" rel="noopener" data-i18n="thirdPartyNotices">第三者ライセンス</a>
-        <span class="app-version">__APP_VERSION__</span>
       </div>
     </section>
 

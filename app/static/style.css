@@ -628,6 +628,13 @@ body.resizing-panes, body.resizing-panes * {
 /* Shared service identity; the mark retains contrast in either theme. */
 .brand img { flex-shrink: 0; }
 .welcome-logo { display: block; margin: 0 auto 18px; }
+.app-version {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: color-mix(in srgb, currentColor 78%, transparent);
+}
 .upload-heading { font-size: 16px; font-weight: 500; margin: 24px 0 0; }
 
 #welcome-actions, .distribution-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; max-width: 720px; margin: 20px auto 0; font-size: 13px; }
@@ -660,7 +667,6 @@ body.resizing-panes, body.resizing-panes * {
 .distribution-links #info-page:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
 #welcome-licenses { margin-top: 14px; text-align: center; font-size: 11px; }
 #welcome-licenses a { color: inherit; text-underline-offset: 2px; }
-.app-version { margin-inline-start: 12px; color: color-mix(in srgb, currentColor 78%, transparent); }
 
 #zoom-limit { padding: 5px 12px; font-size: 12px; color: inherit; border-bottom: 1px solid var(--border); }
 .same-box-details > summary { font-size: 12px; line-height: 1.6; cursor: pointer; }
