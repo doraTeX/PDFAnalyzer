@@ -75,6 +75,7 @@ def dispatch(raw, progress):
               'run_length_maximum_output_length', 'zlib_maximum_output_length',
               'brotli_maximum_output_length', 'flate_maximum_columns', 'flate_maximum_row_length',
               'image_maximum_buffer_size', 'stream_decoding_work_maximum_length',
+              'stream_parsing_work_maximum_count',
               'page_tree_maximum_entries', 'outline_maximum_entries', 'xform_maximum_invocations_per_extraction')
     try:
         with resource_consent(allowed), apply_configuration(**{key: capacity for key in fields}):

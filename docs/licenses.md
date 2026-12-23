@@ -4,11 +4,11 @@
 
 - PDF.js: Apache-2.0（同梱LICENSE）
 - Pyodide: MPL-2.0。CPython、Emscripten、各wheelには個別のライセンスがある。
-- qpdf: Apache-2.0 / Artistic-2.0。採用WASMパッケージのラッパーはISC。ラッパーのISC原文とqpdf自身の`--copyright`出力を同梱する。
+- qpdf: Apache-2.0。WASM Zoo の統合コードは MIT。npm 配布物のライセンス・通知・出典と qpdf 自身の `--copyright` 出力を同梱する。
 - pypdf: BSD-3-Clause
 - fontTools: MIT
 - pdfminer.six: MIT
-- Pillow 11.3.0: MIT-CMU（採用wheelのLicense-Expression）
+- Pillow 12.2.0: MIT-CMU（採用wheelのLicense-Expression）
 - cryptography: Apache-2.0またはBSD-3-Clause。バンドルされた暗号ライブラリの通知もwheelのライセンスを参照。
 - Adobe CMap/CID、Unicodeデータ: `app/data/`の原文通知を保持。
 - サンプル: `app/samples/README.md`の由来を維持。

@@ -2,14 +2,15 @@
 from pathlib import Path
 import zipfile,shutil,json
 out=Path('dist/licenses');out.mkdir(exist_ok=True)
-for wheel in Path('vendor').rglob('*.whl'):
+for record in json.loads(Path('assets.lock.json').read_text()):
+ wheel=Path('vendor')/record['path']
  with zipfile.ZipFile(wheel) as z:
   for name in z.namelist():
    if not name.endswith('/') and any(x in name.lower().split('/')[-1] for x in ('license','copying','notice','copyright')):
     target=out/wheel.stem/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(z.read(name))
-for directory in ['node_modules/pdfjs-dist','app/data','app/samples','third_party']:
+for directory in ['node_modules/pdfjs-dist','node_modules/@wasm-zoo/qpdf','app/data','app/samples','third_party']:
  for source in Path(directory).rglob('*'):
-  if source.is_file() and any(x in source.name.lower() for x in ('license','copying','notice','copyright','source')):
+  if source.is_file() and any(x in source.name.lower() for x in ('license','copying','notice','copyright','source','provenance.json','sbom.cdx.json','buildinfo.txt','third-party.txt','libjpeg-readme.txt')):
    target=out/source;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
 
 # 自作部分の許諾と適用範囲も静的配布物・Dockerイメージへ同梱する。

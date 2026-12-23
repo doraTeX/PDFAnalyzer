@@ -1,30 +1,16 @@
 # 通知原文の入手元
 
-- pyodide-LICENSE: https://github.com/pyodide/pyodide/blob/0.29.5/LICENSE
-- cpython-LICENSE: https://github.com/python/cpython/blob/v3.13.2/LICENSE
-- qpdf-LICENSE: https://github.com/qpdf/qpdf/blob/v12.2.0/LICENSE.txt
-- qpdf-COPYRIGHT: 同梱qpdf 12.2.0 WASMの `--copyright` 出力（`scripts/measure.mjs` で取得）
-
-qpdf-wasmのISC通知は `qpdf-wasm-LICENSE` に収録する。
-
+- pyodide-LICENSE: https://github.com/pyodide/pyodide/blob/314.0.8/LICENSE
+- cpython-LICENSE: https://github.com/python/cpython/blob/v3.14.2/LICENSE
 
 ## qpdf・暗号ライブラリ・フォント
 
-- qpdf-wasm 0.3.0のnpm gitHead: e661db2d17e391a9fbe6b350b4ea6dbd8c385891。
-  https://github.com/neslinesli93/qpdf-wasm/tree/e661db2d17e391a9fbe6b350b4ea6dbd8c385891
-  このコミットのDockerfile/build.shはzlibとlibjpeg-turboの静的リンクを指定。
-  npm tarballはISCを宣言している。上記コミットの直後に、ソースを変更せずLICENSEだけを追加した [上流コミット](https://github.com/neslinesli93/qpdf-wasm/commit/5cbd7242c6de3704a9997b29b637f8f10805d2e7) からISC原文を取得。
-- qpdf-zlib-LICENSE.txt: 以下のzlib.h先頭コメントを改変せず抜粋。
-  https://github.com/madler/zlib/blob/21767c654d31d2dccdde4330529775c6c5fd5389/zlib.h
-- qpdf-libjpeg-turbo-LICENSE.md / qpdf-libjpeg-IJG-NOTICE.txt:
-  https://github.com/ImageMagick/jpeg-turbo/tree/7aa2a898c564041a24b09d0a6e780aaa632d08d3
-  のLICENSE.md / README.ijg。
-- OpenSSL-1.1.1w-LICENSE:
-  https://github.com/openssl/openssl/blob/OpenSSL_1_1_1w/LICENSE
-  採用cryptography wheelのcryptography.libs/libcrypto.so内に
-  `OpenSSL 1.1.1w  11 Sep 2023` を確認。OpenSSL 3のApache-2.0と取り違えない。
-- cryptography-Rust-SOURCE-SBOM.json: 採用wheel内のdist-info/sbomsから原文コピー。
-  42コンポーネントを列挙。SBOMは許諾原文そのものではない。
+- qpdf 12.4.4: `@wasm-zoo/qpdf` 1.0.0 の browser-full 配布物を使用する。npm パッケージの `LICENSES/`、`BUILDINFO.txt`、`provenance.json` と SBOM をビルド時に収録する。qpdf の `--copyright` 出力は `qpdf-COPYRIGHT` に収録する。
+  https://github.com/ttomohisa/wasm-zoo/releases/tag/qpdf-v1.0.0
+- qpdf-emscripten-LICENSE: https://github.com/emscripten-core/emscripten/blob/6.0.8/LICENSE
+- OpenSSL-3.6.2-LICENSE.txt: https://github.com/openssl/openssl/blob/openssl-3.6.2/LICENSE.txt
+  採用した cryptography 47.0.0 の WASM 版が報告する OpenSSL のバージョンは 3.6.2。
+- cryptography-Rust-SOURCE-SBOM.json: 採用 wheel に同梱された CycloneDX SBOM の原文。Rust クレートの許諾は下記を参照。
 - NotoEmoji-LICENSE.txt / NotoSerif-LICENSE.txt: 移植元のsamples/unicode-sequences/OFL-*.txt。
 - NotoSansCJK-LICENSE.txt: CJK多言語文書に埋め込む地域別フォントのOFL原文。Google Fontsの同一コミットから取得した [JP](https://github.com/google/fonts/tree/a3ce071dcb9e6fee84b92523b8064a9eee8742ad/ofl/notosansjp)・[KR](https://github.com/google/fonts/tree/a3ce071dcb9e6fee84b92523b8064a9eee8742ad/ofl/notosanskr)・[SC](https://github.com/google/fonts/tree/a3ce071dcb9e6fee84b92523b8064a9eee8742ad/ofl/notosanssc)・[TC](https://github.com/google/fonts/tree/a3ce071dcb9e6fee84b92523b8064a9eee8742ad/ofl/notosanstc)のOFL.txtは同一。生成には各可変フォントのウェイト400を使用する。
 - 同梱サンプルのNoto Emojiは、[Google Fontsの固定版](https://github.com/google/fonts/tree/a3ce071dcb9e6fee84b92523b8064a9eee8742ad/ofl/notoemoji)のRegular相当をサブセット化したもの。OFL.txtは同梱のNotoEmoji-LICENSE.txtと一致する。
@@ -42,10 +28,5 @@ qpdf-wasmのISC通知は `qpdf-wasm-LICENSE` に収録する。
 
 ## Rust・画像ライブラリ
 
-- Rust: `rust/SOURCE-INVENTORY.json` の固定バージョンの公式crates.ioアーカイブ。
-  35クレートの原文66ファイルを無改変で保存。残る7ワークスペースクレートは
-  cryptography 46.0.3のApache/BSD通知対象。
-- Pillow native: `pillow-native/SOURCE-INVENTORY.json` に各原文のURLとハッシュ。
-  採用wheelのPIL.featuresとPillow 11.3.0レシピ、Emscripten 4.0.9 portsを照合。
-  JPEGはAPI報告9.0＋ports指定9f、libpngはports指定1.6.39。
-  バイナリ再現一致は未検証。詳細・残事項はdocs/licenses.mdを参照。
+- Rust: `rust/SOURCE-INVENTORY.json` に、採用 wheel の SBOM と照合した公式 crates.io アーカイブの入手元と許諾原文のハッシュを記録する。cryptography のワークスペース内クレートには、同 wheel の Apache/BSD 通知を適用する。
+- Pillow: Pyodide 314.0.8 が提供する Pillow 12.2.0 の WASM wheel を使用する。PIL.features の報告を固定レシピと Emscripten 5.0.3 の ports と照合した。JPEG は API 報告 9.0、ports 指定 9f。libpng は ports 指定 1.6.55。採用した原文の入手元とハッシュは `pillow-native/SOURCE-INVENTORY.json` に記録する。

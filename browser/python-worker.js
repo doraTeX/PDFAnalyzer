@@ -3,7 +3,8 @@ let py;const started=performance.now();
 const ready=(async()=>{
   py=await loadPyodide({indexURL:'/pyodide/',stdout:()=>{},stderr:()=>{}});
   await py.loadPackage(['pillow','cryptography']);
-  for(const url of await (await fetch('/wheels.json')).json())py.unpackArchive(await (await fetch(url)).arrayBuffer(),'zip',{extractDir:'/lib/python3.13/site-packages'});
+  const sitePackages=py.runPython("import sysconfig; sysconfig.get_path('purelib')");
+  for(const url of await (await fetch('/wheels.json')).json())py.unpackArchive(await (await fetch(url)).arrayBuffer(),'zip',{extractDir:sitePackages});
   py.unpackArchive(await (await fetch('/core.zip')).arrayBuffer(),'zip',{extractDir:'/home/pyodide'});
   py.globals.set('report_progress',(stage,completed=null,total=null)=>self.postMessage({progress:{state:'running',stage,completed,total}}));
   await py.runPythonAsync('from app.browser_bridge import dispatch');

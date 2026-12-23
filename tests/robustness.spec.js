@@ -13,7 +13,7 @@ for(const name of ['deep-nesting','truncated'])test(name+'を短いエラーで�
  await expect(page.locator('#status')).toHaveClass(/error/,{timeout:30000});
  const expected={'deep-nesting':'nestingLimit','truncated':'invalidPdf'};
  await expect(page.locator('#analysis-error-details pre')).toContainText(expected[name]);
- if(name==='truncated'){await expect(page.locator('#analysis-error-details pre')).toContainText('qpdf:');await expect(page.locator('#analysis-error-details pre')).not.toContainText('this.program:');}
+ if(name==='truncated'){await expect(page.locator('#analysis-error-details pre')).toContainText(/qpdf:|PdfStreamError:/);await expect(page.locator('#analysis-error-details pre')).not.toContainText('this.program:');}
  const message=await page.locator('#status').innerText();expect(message.length).toBeLessThan(300);expect(message).not.toMatch(/Traceback|PythonError|this.program/);
  await expect(page.locator('#workspace')).toBeVisible();await page.waitForFunction(()=>window.__probe?.verified);
  expect(await page.locator('#status').evaluate(el=>el.getBoundingClientRect().height)).toBeLessThan(100);

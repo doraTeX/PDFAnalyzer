@@ -1,12 +1,12 @@
 [
   {
     "file": "Pillow-build-SOURCE.yaml",
-    "url": "https://raw.githubusercontent.com/pyodide/pyodide-recipes/e0d54c9725445f8caa394bc02a62c2d19e760d4b/packages/Pillow/meta.yaml",
-    "sha256": "8117486302ac3ca249a2ffd6d8c5affb669397bfc285484d1c699598e1b3b4ef"
+    "url": "https://raw.githubusercontent.com/pyodide/pyodide-recipes/b7c6155fa29d773c53cb0825d28f04d65cf76d32/packages/Pillow/meta.yaml",
+    "sha256": "8f757bcd8bab4a1eb78aad77755a4bf2f951f7a6fb312f2ca9d2c329da8d1e0b"
   },
   {
     "file": "Emscripten-LICENSE",
-    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/LICENSE",
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/LICENSE",
     "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
   },
   {
@@ -21,8 +21,8 @@
   },
   {
     "file": "libpng-LICENSE",
-    "url": "https://raw.githubusercontent.com/pnggroup/libpng/v1.6.39/LICENSE",
-    "sha256": "dfe5a536b0e5a531f844fb9c101a3089aca60772a503893b8e15f9457e369960"
+    "url": "https://raw.githubusercontent.com/pnggroup/libpng/v1.6.55/LICENSE",
+    "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
   },
   {
     "file": "zlib-LICENSE",
@@ -46,23 +46,23 @@
   },
   {
     "file": "freetype-port-SOURCE.py",
-    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/tools/ports/freetype.py",
-    "sha256": "22e3fc92ccf06589fb3aa75adb0278d54545d904647447552b17e1f0cea031a0"
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/tools/ports/freetype.py",
+    "sha256": "bdbca0b0d49e29c165d258ad7e7a07af4887fdd0c8492844a53d2f837ef9f979"
   },
   {
     "file": "libpng-port-SOURCE.py",
-    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/tools/ports/libpng.py",
-    "sha256": "c1c85e0b19233dd0b01ad70b0a2cb39e71c4b235e6994b6c0da8a8c74039cc1e"
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/tools/ports/libpng.py",
+    "sha256": "d9b801ac70797b3684b9ea607c197045eb62c301179d5e736d1505bc65975d0b"
   },
   {
     "file": "libjpeg-port-SOURCE.py",
-    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/tools/ports/libjpeg.py",
-    "sha256": "2a73274a980f6fd4206bfa77dd194180ae5b2e5887e0f2bd0673b8dc17c57251"
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/tools/ports/libjpeg.py",
+    "sha256": "717c363a434da21b5eadae16550dc2a9e27343285e434ff711f2765a39cda05f"
   },
   {
     "file": "zlib-port-SOURCE.py",
-    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/tools/ports/zlib.py",
-    "sha256": "c6c8d40ca9d3720b11a72ed5a05a118c5c66e90ba27508ecc4d4f578259695b9"
+    "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/tools/ports/zlib.py",
+    "sha256": "d3d8ca9a7caac82fa68e4984e47c03386093b8fa2b068e8e9eccedd3aa406926"
   },
   {
     "file": "libjpeg-IJG-NOTICE",

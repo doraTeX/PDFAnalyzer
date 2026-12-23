@@ -13,6 +13,7 @@ import uuid
 
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import _base as pdf_numeric
+from pypdf.generic import _data_structures as pdf_content
 from app.settings import MAX_PAGES, MAX_OPERATIONS, ANALYSIS_TIMEOUT_SECONDS
 from pypdf.generic import (
     ArrayObject, FloatObject, ByteStringObject, DictionaryObject, ContentStream, DecodedStreamObject, IndirectObject, NameObject,
@@ -84,7 +85,23 @@ class SourceContentStream(ContentStream):
                 owner.spans.append((start, stream.tell()))
                 super().append(operation)
         self._operations = Operations()
-        super()._parse_content_stream(stream)
+        # pypdf 7 parses simple tokens by offset without updating the stream.
+        # Keep the cursor in step so consent estimates and trace spans use the
+        # same byte boundaries as the parser. Each PDF has its own Python worker.
+        simple_token = pdf_content._CONTENT_STREAM_SIMPLE_TOKEN
+
+        class CursorTrackingPattern:
+            def match(self, data, position):
+                match = simple_token.match(data, position)
+                if match is not None:
+                    stream.seek(match.end())
+                return match
+
+        pdf_content._CONTENT_STREAM_SIMPLE_TOKEN = CursorTrackingPattern()
+        try:
+            super()._parse_content_stream(stream)
+        finally:
+            pdf_content._CONTENT_STREAM_SIMPLE_TOKEN = simple_token
 
 
 def prepare(source: Path, destination: Path, progress=None, password="", qpdf_result=None):

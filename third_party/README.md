@@ -9,21 +9,21 @@ DockerロゴはDocker, Inc.の商標であり、MITは商標の使用許諾を�
 
 ## Pyodideのソース
 
-同梱Pyodideは0.29.5（MPL-2.0）です。Pyodide自体への独自変更は行っていません。
+同梱Pyodideは314.0.8（MPL-2.0）です。Pyodide自体への独自変更は行っていません。
 MPL対象ソースは、MPL-2.0の条件で以下から取得できます。
 
-- https://github.com/pyodide/pyodide/tree/0.29.5
-- https://github.com/pyodide/pyodide/archive/refs/tags/0.29.5.tar.gz
+- https://github.com/pyodide/pyodide/tree/314.0.8
+- https://github.com/pyodide/pyodide/archive/refs/tags/314.0.8.tar.gz
 
 同梱のpyodide-LICENSEと、依存するCPython等の個別通知も参照してください。
 
 ## PDF.jsの変更
 
-PDF.js 6.4.299（Apache-2.0）には `scripts/patch_pdfjs.py` により、原本と計装コピーの
+PDF.js 6.5.438（Apache-2.0）には `scripts/patch_pdfjs.py` により、原本と計装コピーの
 描画比較のためQueueOptimizerの無効化と画像サイズ制限の通知を追加しています。
 変更後のファイルにも変更通知を付け、上流の著作権・許諾を保持します。
 
-上流ソース: https://github.com/mozilla/pdf.js/tree/v6.4.299
+上流ソース: https://github.com/mozilla/pdf.js/tree/v6.5.438
 
 ## 通知と確認状況
 
@@ -40,7 +40,7 @@ for use in the OpenSSL Toolkit (https://www.openssl.org/).
 This product includes cryptographic software written by Eric Young
 (eay@cryptsoft.com).
 
-OpenSSL-1.1.1w-LICENSEのOpenSSL / SSLeay両方の条件を保持します。
+OpenSSL 3.6.2 の許諾は `OpenSSL-3.6.2-LICENSE.txt` を参照してください。
 これらの表示は該当部分の帰属を示し、PDF AnalyzerのMITへの変更を意味しません。
 
 

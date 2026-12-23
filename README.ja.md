@@ -51,4 +51,4 @@ Node.js 24以降とビルド用Python 3が必要です。`PYTHON`でPythonのパ
 
 `npm run build` 後、別ターミナルで `npm run preview` を起動し、`./scripts/test-release.sh` を実行する。Python単体テストとPlaywright全件が成功することをデプロイ条件とする。配信先を変える場合は `BASE_URL=http://localhost:PORT ./scripts/test-release.sh`。
 
-Python単体テストだけは `./scripts/test-python.sh`。Python 3.13とvenvを使い、`assets.lock.json`で固定しビルド時に検証した`vendor/python-wheels/*.whl`（pypdf 6.20.1等）を専用の`.venv-tests`へ導入する。ブラウザ用ネイティブwheelはホストへ導入しない。`PYTHON`と`TEST_VENV`で実行Python・venvの場所を指定できる。
+Python単体テストだけは `./scripts/test-python.sh`。Python 3.13とvenvを使い、`assets.lock.json`で固定しビルド時に検証した`vendor/python-wheels/*.whl`を専用の`.venv-tests`へ導入する。ブラウザ用ネイティブwheelはホストへ導入しない。`PYTHON`と`TEST_VENV`で実行Python・venvの場所を指定できる。

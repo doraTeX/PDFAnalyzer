@@ -40,7 +40,14 @@ function dispose(d,{notify=true}={}){d.closed=true;d.abortController.abort();d.s
 }
 export function isProcessing(id){return id?jobs.has(documents.get(id)):!!activeJob;}
 export function cancelAnalysis(id=openingDocumentId()){const d=documents.get(id);if(!d||!jobs.has(d))return false;dispose(d);window.dispatchEvent(new CustomEvent('browser-document-cancelled',{detail:{id}}));return true;}
-async function qrun(d,args){const r=await d.q.call({args:['--password-file=/password','/input.pdf',...args],password:d.password});if(![0,3].includes(r.status))throw diagnostic({code:'invalidPdf',values:{diagnostic:r.stderr.slice(0,2000)}});return r;}
+async function qrun(d,args){
+ const r=await d.q.call({args:['--password-file=/password','/input.pdf',...args],password:d.password});
+ const values={diagnostic:r.stderr.slice(0,2000)};
+ // qpdf can report success after excluding deeply nested objects from its JSON.
+ if(/^WARNING:.*limits error\(parser-max-nesting\):/m.test(r.stderr))throw diagnostic({code:'nestingLimit',values});
+ if(![0,3].includes(r.status))throw diagnostic({code:'invalidPdf',values});
+ return r;
+}
 function security(raw,empty,password){const current=raw.encrypt,base=empty?.encrypt;const safe={};for(const k of ['encrypted','ownerpasswordmatched','userpasswordmatched','capabilities'])safe[k]=current[k];safe.parameters=Object.fromEntries(Object.entries(current.parameters).filter(([k])=>k!=='key'));return {...safe,open_password_required:current.encrypted&&!base,user_password:!current.encrypted||base?.userpasswordmatched?'absent':'present',owner_password:!current.encrypted||base?.ownerpasswordmatched?'absent':password&&current.ownerpasswordmatched?'present':'unknown',authenticated_as:!current.encrypted?'none':current.ownerpasswordmatched?'owner':'user'};}
 async function authenticate(d,password=''){
  if(/[\r\n]/.test(password))throw Error('passwordLineBreak');d.password=password;
