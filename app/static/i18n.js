@@ -363,7 +363,7 @@ const messages = {
     offlineTools: "オフライン利用",
     clearReadingPositions: "表示位置の記憶を削除",
     uploadNotice: "PDFはブラウザ内で解析し、サーバーには送信しません。",
-    pdfMemoryNotice: "ブラウザを終了すると、PDF本体や解析結果を保持していたメモリが解放されます。",
+    pdfMemoryNotice: "ブラウザの終了後、アプリはPDF本体や解析結果を保持しません。",
     selectFile: "ファイルを選択",
     thirdPartyNotices: "第三者ライセンス",
     infoPage: "機能紹介",
