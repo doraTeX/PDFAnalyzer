@@ -362,7 +362,7 @@ const messages = {
     offlinePreparationNote: "初回の準備後はネット接続なしで新しいPDFも解析できます。",
     offlineTools: "オフライン利用",
     clearReadingPositions: "表示位置の記憶を削除",
-    uploadNotice: "PDFはブラウザ内で解析し，サーバーには送信しません。",
+    uploadNotice: "PDFはブラウザ内で解析し、サーバーには送信しません。",
     pdfMemoryNotice: "PDF本体や解析結果は、ブラウザを閉じるとメモリ上からも消えます。",
     selectFile: "ファイルを選択",
     thirdPartyNotices: "第三者ライセンス",
